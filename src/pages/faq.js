@@ -58,7 +58,7 @@ export default function FAQPage() {
         additionalMetaTags={[
           {
             name: "keywords",
-            content: "Shopify Developer FAQ, E-commerce FAQ, Klaviyo vs Shopify Email, Cost to hire Shopify Expert, Shopify Platform Migration",
+            content: "Shopify Developer FAQ, E-commerce FAQ, Klaviyo vs Shopify Email, Cost to hire Shopify Expert, Shopify Platform Migration, Praise Oluwasakin, Praise Ibukunoluwa Oluwasakin, Praise Ibukunoluwa, Ibukunoluwa, Ibukunoluwa Oluwasakin, Frontend Developer, Shopify Developer, Shopify Expert, React, Next.js, Tailwind CSS, Shopify Liquid, JCI, Junior Chamber International, JCINOAU, Junior Chamber International Nigeria OAU, JCIN, Junior Chamber International Nigeria, Jaycees, Active Citizens, Leadership Development, JCI OAU, Shopify App Overload, Shopify Performance Optimization, Klaviyo Email Flows, Abandoned Cart Automation, WooCommerce vs Shopify Nigeria, Paystack Integration, Figma to React, Headless Commerce, Shopify SEO, Google Search Console Setup, E-commerce Strategy, Hire Shopify Expert",
           },
         ]}
       />

@@ -175,6 +175,35 @@ const featuredProjects = [
     media: "/greenwich-play.png",
     Icon: ShoppingBag,
   },
+  {
+    title: "Outlaw BBQ Smokers — Shopify Store",
+    desc: "Migrated and redesigned the GoDaddy store and custom smoker purchase form onto Shopify ahead of a strict launch deadline, ensuring seamless functionality and brand consistency.",
+    tags: ["Shopify", "E-commerce", "Migration", "Custom Forms"],
+    url: "https://outlawbbqsmokers.com",
+    media: "/ringo-ss.png",
+    Icon: ShoppingBag,
+  },
+  {
+    title: "InfoGrow Corporation / MyDynamics — Shopify Store",
+    desc: "Built and customized Shopify store requirements, implementing automated sliders, dedicated product pages such as the Non-Profit Assessment page, and layout modules matching the corporate design.",
+    tags: [
+      "Shopify",
+      "E-commerce",
+      "Frontend Development",
+      "Layout Customization",
+    ],
+    url: "https://infogrowcorp.com",
+    media: null,
+    Icon: ShoppingBag,
+  },
+  {
+    title: "Bondi Cases — Shopify Landing Page",
+    desc: "Developed, optimized, and speed-tested the landing page and theme setup for Bondi Cases, including image conversions to WebP for enhanced site performance.",
+    tags: ["Shopify", "Landing Page", "Performance Optimization", "E-commerce"],
+    url: "https://bondicases.com",
+    media: "/bondicases.png",
+    Icon: ShoppingBag,
+  },
 ];
 
 const legacyProjects = [
@@ -284,7 +313,11 @@ export default function PraisePortfolio() {
 
   // Blog & Form States
   const [selectedPost, setSelectedPost] = useState(null);
-  const [formStatus, setFormStatus] = useState({ submitting: false, success: false, error: null });
+  const [formStatus, setFormStatus] = useState({
+    submitting: false,
+    success: false,
+    error: null,
+  });
   const blogDialogRef = useRef(null);
   const successDialogRef = useRef(null);
 
@@ -305,12 +338,11 @@ export default function PraisePortfolio() {
   const handleBlogBackdropClick = (e) => {
     if (e.target === blogDialogRef.current) {
       const rect = blogDialogRef.current.getBoundingClientRect();
-      const isInDialog = (
+      const isInDialog =
         rect.top <= e.clientY &&
         e.clientY <= rect.top + rect.height &&
         rect.left <= e.clientX &&
-        e.clientX <= rect.left + rect.width
-      );
+        e.clientX <= rect.left + rect.width;
       if (!isInDialog) {
         closeBlog();
       }
@@ -320,12 +352,11 @@ export default function PraisePortfolio() {
   const handleSuccessBackdropClick = (e) => {
     if (e.target === successDialogRef.current) {
       const rect = successDialogRef.current.getBoundingClientRect();
-      const isInDialog = (
+      const isInDialog =
         rect.top <= e.clientY &&
         e.clientY <= rect.top + rect.height &&
         rect.left <= e.clientX &&
-        e.clientX <= rect.left + rect.width
-      );
+        e.clientX <= rect.left + rect.width;
       if (!isInDialog) {
         successDialogRef.current.close();
       }
@@ -465,7 +496,8 @@ export default function PraisePortfolio() {
         additionalMetaTags={[
           {
             name: "keywords",
-            content: "Praise Oluwasakin, Praise Ibukunoluwa Oluwasakin, Praise Ibukunoluwa, Ibukunoluwa, Ibukunoluwa Oluwasakin, Frontend Developer, Shopify Developer, Shopify Expert, React, Next.js, Tailwind CSS, Shopify Liquid",
+            content:
+              "Praise Oluwasakin, Praise Ibukunoluwa Oluwasakin,  mayorcodes, mayorCodes, Praise Ibukunoluwa, Ibukunoluwa, Ibukunoluwa Oluwasakin, Frontend Developer, Shopify Developer, Shopify Expert, React, Next.js, Tailwind CSS, Shopify Liquid, JCI, Junior Chamber International, JCINOAU, Junior Chamber International Nigeria OAU, JCIN, Junior Chamber International Nigeria, Jaycees, Active Citizens, Leadership Development, JCI OAU, Shopify App Overload, Shopify Performance Optimization, Klaviyo Email Flows, Abandoned Cart Automation, WooCommerce vs Shopify Nigeria, Paystack Integration, Figma to React, Headless Commerce, Shopify SEO, Google Search Console Setup, E-commerce Strategy, Hire Shopify Expert",
           },
           {
             name: "author",
@@ -481,7 +513,10 @@ export default function PraisePortfolio() {
           content="Frontend & Shopify developer specializing in pixel-perfect development and high-performance e-commerce architectures."
         />
         <meta name="author" content="Praise Ibukunoluwa Oluwasakin" />
-        <meta name="keywords" content="Praise Oluwasakin, Praise Ibukunoluwa Oluwasakin, Praise Ibukunoluwa, Ibukunoluwa, Ibukunoluwa Oluwasakin, Frontend Developer, Shopify Developer, Shopify Expert, React, Next.js, Tailwind CSS, Shopify Liquid" />
+        <meta
+          name="keywords"
+          content="Praise Oluwasakin, mayorcodes, mayorCodes, Praise Ibukunoluwa Oluwasakin, Praise Ibukunoluwa, Ibukunoluwa, Ibukunoluwa Oluwasakin, Frontend Developer, Shopify Developer, Shopify Expert, React, Next.js, Tailwind CSS, Shopify Liquid, JCI, Junior Chamber International, JCINOAU, Junior Chamber International Nigeria OAU, JCIN, Junior Chamber International Nigeria, Jaycees, Active Citizens, Leadership Development, JCI OAU, Shopify App Overload, Shopify Performance Optimization, Klaviyo Email Flows, Abandoned Cart Automation, WooCommerce vs Shopify Nigeria, Paystack Integration, Figma to React, Headless Commerce, Shopify SEO, Google Search Console Setup, E-commerce Strategy, Hire Shopify Expert"
+        />
       </Head>
 
       <div className="min-h-screen bg-brand-bg font-body text-brand-navy selection:bg-brand-navy selection:text-brand-bg flex flex-col">
@@ -514,7 +549,11 @@ export default function PraisePortfolio() {
                 <Link
                   key={n.id}
                   href={n.path}
-                  onClick={n.path.startsWith("#") ? (e) => scrollToSection(e, n.id) : undefined}
+                  onClick={
+                    n.path.startsWith("#")
+                      ? (e) => scrollToSection(e, n.id)
+                      : undefined
+                  }
                   className={`font-body whitespace-nowrap text-[11px] xl:text-xs font-semibold tracking-wide transition-colors duration-300 ${
                     active === n.id
                       ? "text-brand-accent"
@@ -564,7 +603,11 @@ export default function PraisePortfolio() {
                   <Link
                     key={n.id}
                     href={n.path}
-                    onClick={n.path.startsWith("#") ? (e) => scrollToSection(e, n.id) : undefined}
+                    onClick={
+                      n.path.startsWith("#")
+                        ? (e) => scrollToSection(e, n.id)
+                        : undefined
+                    }
                     className={`mobile-nav-link px-3 py-3 font-body text-sm font-semibold rounded-sm ${
                       active === n.id
                         ? "text-brand-accent bg-brand-navy/5"
@@ -1049,7 +1092,10 @@ export default function PraisePortfolio() {
           </section>
 
           {/* Blog Section */}
-          <section id="blog" className="mb-20 md:mb-32 border-t border-architectural pt-8 md:pt-12">
+          <section
+            id="blog"
+            className="mb-20 md:mb-32 border-t border-architectural pt-8 md:pt-12"
+          >
             <ScrollReveal delay={80}>
               <div className="flex justify-between items-end mb-6 md:mb-12 border-b border-architectural pb-3 md:pb-4 gap-3">
                 <div>
@@ -1060,7 +1106,10 @@ export default function PraisePortfolio() {
                     Metaphor-driven storybooks explaining digital builds
                   </p>
                 </div>
-                <Link href="/blog" className="font-body text-[10px] md:text-xs text-brand-navy hover:text-accent uppercase tracking-wider border-b border-transparent hover:border-accent transition-colors shrink-0">
+                <Link
+                  href="/blog"
+                  className="font-body text-[10px] md:text-xs text-brand-navy hover:text-accent uppercase tracking-wider border-b border-transparent hover:border-accent transition-colors shrink-0"
+                >
                   Explore All Articles
                 </Link>
               </div>
@@ -1167,10 +1216,7 @@ export default function PraisePortfolio() {
                   </div>
                 </div>
                 <div className="col-span-4 md:col-span-7 p-8 md:p-12">
-                  <form
-                    onSubmit={handleFormSubmit}
-                    className="space-y-8"
-                  >
+                  <form onSubmit={handleFormSubmit} className="space-y-8">
                     <div>
                       <label
                         className="block font-body text-xs text-accent uppercase mb-2 tracking-wider"
@@ -1229,7 +1275,9 @@ export default function PraisePortfolio() {
                       type="submit"
                       disabled={formStatus.submitting}
                     >
-                      {formStatus.submitting ? "Submitting Inquiry..." : "Submit Inquiry"}
+                      {formStatus.submitting
+                        ? "Submitting Inquiry..."
+                        : "Submit Inquiry"}
                       <Send className="w-4 h-4" />
                     </button>
                   </form>
@@ -1423,28 +1471,40 @@ export default function PraisePortfolio() {
                   {selectedPost.content.map((block, idx) => {
                     if (block.type === "heading") {
                       return (
-                        <h3 key={idx} className="font-display text-xl md:text-2xl font-bold text-brand-navy pt-6 mb-2 border-b border-architectural/25 pb-2">
+                        <h3
+                          key={idx}
+                          className="font-display text-xl md:text-2xl font-bold text-brand-navy pt-6 mb-2 border-b border-architectural/25 pb-2"
+                        >
                           {block.text}
                         </h3>
                       );
                     }
                     if (block.type === "paragraph") {
                       return (
-                        <p key={idx} className="text-brand-navy/90 leading-relaxed font-body">
+                        <p
+                          key={idx}
+                          className="text-brand-navy/90 leading-relaxed font-body"
+                        >
                           {block.text}
                         </p>
                       );
                     }
                     if (block.type === "quote") {
                       return (
-                        <blockquote key={idx} className="border-l-4 border-brand-navy bg-brand-navy/5 p-6 font-display italic text-brand-navy font-medium my-6">
+                        <blockquote
+                          key={idx}
+                          className="border-l-4 border-brand-navy bg-brand-navy/5 p-6 font-display italic text-brand-navy font-medium my-6"
+                        >
                           “{block.text}”
                         </blockquote>
                       );
                     }
                     if (block.type === "list") {
                       return (
-                        <ul key={idx} className="list-decimal pl-6 space-y-3 text-brand-navy/90 font-body">
+                        <ul
+                          key={idx}
+                          className="list-decimal pl-6 space-y-3 text-brand-navy/90 font-body"
+                        >
                           {block.items.map((item, keyIdx) => (
                             <li key={keyIdx} className="leading-relaxed">
                               {item}
@@ -1455,7 +1515,10 @@ export default function PraisePortfolio() {
                     }
                     if (block.type === "cta") {
                       return (
-                        <div key={idx} className="mt-12 p-8 border border-brand-navy bg-brand-navy text-brand-bg flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
+                        <div
+                          key={idx}
+                          className="mt-12 p-8 border border-brand-navy bg-brand-navy text-brand-bg flex flex-col md:flex-row gap-6 items-start md:items-center justify-between"
+                        >
                           <div className="max-w-xl">
                             <h3 className="font-display text-lg font-bold mb-2 text-brand-accent">
                               Architect Your Store for Growth
@@ -1469,8 +1532,12 @@ export default function PraisePortfolio() {
                               closeBlog();
                               const el = document.getElementById("contact");
                               if (el) {
-                                const offset = window.innerWidth >= 768 ? 88 : 76;
-                                const top = el.getBoundingClientRect().top + window.scrollY - offset;
+                                const offset =
+                                  window.innerWidth >= 768 ? 88 : 76;
+                                const top =
+                                  el.getBoundingClientRect().top +
+                                  window.scrollY -
+                                  offset;
                                 window.scrollTo({ top, behavior: "smooth" });
                               }
                             }}
@@ -1511,10 +1578,19 @@ export default function PraisePortfolio() {
                 Inquiry Initiated
               </h3>
               <p className="font-body text-sm text-brand-navy/80 leading-relaxed mb-4">
-                I have received your message and will review it. I usually reply within 24 hours.
+                I have received your message and will review it. I usually reply
+                within 24 hours.
               </p>
               <p className="font-body text-xs text-brand-navy/60 leading-relaxed border-t border-architectural/50 pt-4 w-full">
-                For urgent matters, feel free to reach out directly via WhatsApp or email at <a href="mailto:praiseoluwasakin@gmail.com" className="underline hover:text-brand-accent">praiseoluwasakin@gmail.com</a>.
+                For urgent matters, feel free to reach out directly via WhatsApp
+                or email at{" "}
+                <a
+                  href="mailto:praiseoluwasakin@gmail.com"
+                  className="underline hover:text-brand-accent"
+                >
+                  praiseoluwasakin@gmail.com
+                </a>
+                .
               </p>
               <button
                 onClick={() => successDialogRef.current.close()}

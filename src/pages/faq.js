@@ -124,9 +124,9 @@ export default function FAQPage() {
                 }`}
               >
                 {mobileOpen ? (
-                  <X className="w-6 h-6" />
+                  <X aria-hidden="true" className="w-6 h-6" />
                 ) : (
-                  <Menu className="w-6 h-6" />
+                  <Menu aria-hidden="true" className="w-6 h-6" />
                 )}
               </span>
             </button>
@@ -203,9 +203,9 @@ export default function FAQPage() {
                       {faq.question}
                     </span>
                     <span className={`flex-shrink-0 transition-transform duration-300 ease-in-out bg-brand-navy/5 p-2 rounded-full ${
-                      openFaq === index ? "rotate-180 bg-brand-navy text-white" : "text-brand-navy/60"
+                      openFaq === index ? "rotate-180 bg-brand-navy text-white" : "text-brand-navy/80"
                     }`}>
-                      <ChevronDown className="w-5 h-5" />
+                      <ChevronDown className="w-5 h-5" aria-hidden="true" />
                     </span>
                   </button>
                   
@@ -262,12 +262,12 @@ export default function FAQPage() {
               <p className="font-body text-sm text-brand-navy/70 mb-2">
                 © {new Date().getFullYear()} Praise Oluwasakin. All rights reserved.
               </p>
-              <span className="font-body text-xs text-brand-navy/60">
+              <span className="font-body text-xs text-brand-navy/80">
                 Lagos, Nigeria
               </span>
             </div>
             <div className="flex flex-col gap-3">
-              <span className="font-body text-xs text-accent uppercase tracking-wider mb-2 font-bold">
+              <span className="font-body text-xs text-accent font-bold uppercase tracking-wider mb-2 font-bold">
                 Quick Navigation
               </span>
               {navItems.map((n) => (
@@ -287,7 +287,7 @@ export default function FAQPage() {
               </Link>
             </div>
             <div className="flex flex-col gap-3">
-              <span className="font-body text-xs text-accent uppercase tracking-wider mb-2 font-bold">
+              <span className="font-body text-xs text-accent font-bold uppercase tracking-wider mb-2 font-bold">
                 Connect
               </span>
               <div className="flex flex-wrap gap-2 max-w-[280px]">
@@ -298,7 +298,7 @@ export default function FAQPage() {
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
                 >
-                  <Linkedin className="w-5 h-5" />
+                  <Linkedin className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -307,7 +307,7 @@ export default function FAQPage() {
                   rel="noopener noreferrer"
                   aria-label="GitHub"
                 >
-                  <Github className="w-5 h-5" />
+                  <Github className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -316,7 +316,7 @@ export default function FAQPage() {
                   rel="noopener noreferrer"
                   aria-label="Upwork"
                 >
-                  <SiUpwork className="w-5 h-5" />
+                  <SiUpwork className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -325,21 +325,21 @@ export default function FAQPage() {
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
                 >
-                  <MessageCircle className="w-5 h-5" />
+                  <MessageCircle className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
                   href="sms:08139157598"
                   aria-label="iMessage / SMS"
                 >
-                  <MessageSquare className="w-5 h-5" />
+                  <MessageSquare className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
                   href="mailto:praiseoluwasakin@gmail.com"
                   aria-label="Email"
                 >
-                  <Mail className="w-5 h-5" />
+                  <Mail className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -348,7 +348,7 @@ export default function FAQPage() {
                   rel="noopener noreferrer"
                   aria-label="X (Twitter)"
                 >
-                  <FaXTwitter className="w-5 h-5" />
+                  <FaXTwitter className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -357,7 +357,7 @@ export default function FAQPage() {
                   rel="noopener noreferrer"
                   aria-label="Instagram"
                 >
-                  <Instagram className="w-5 h-5" />
+                  <Instagram className="w-5 h-5" aria-hidden="true" />
                 </a>
               </div>
             </div>

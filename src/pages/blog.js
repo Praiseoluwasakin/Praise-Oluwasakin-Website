@@ -162,9 +162,9 @@ export default function BlogListingPage() {
                 }`}
               >
                 {mobileOpen ? (
-                  <X className="w-6 h-6" />
+                  <X aria-hidden="true" className="w-6 h-6" />
                 ) : (
-                  <Menu className="w-6 h-6" />
+                  <Menu aria-hidden="true" className="w-6 h-6" />
                 )}
               </span>
             </button>
@@ -232,7 +232,7 @@ export default function BlogListingPage() {
                       <span className="text-[10px] uppercase tracking-wider text-brand-accent font-semibold border border-brand-accent px-2.5 py-1 transition-colors duration-500">
                         {post.category}
                       </span>
-                      <span className="text-xs text-brand-navy/60 group-hover:text-brand-bg/60 flex items-center gap-1 font-medium bg-brand-navy/5 group-hover:bg-brand-bg/10 px-2 py-1 rounded-md transition-colors duration-500">
+                      <span className="text-xs text-brand-navy/80 group-hover:text-brand-bg/60 flex items-center gap-1 font-medium bg-brand-navy/5 group-hover:bg-brand-bg/10 px-2 py-1 rounded-md transition-colors duration-500">
                         <Clock className="w-3.5 h-3.5" />
                         {post.readTime}
                       </span>
@@ -270,7 +270,7 @@ export default function BlogListingPage() {
               <div className="flex justify-between items-center px-6 py-4 border-b border-architectural bg-brand-bg sticky top-0 z-10">
                 <div className="flex items-center gap-2">
                   <BookOpen className="w-5 h-5 text-brand-accent" />
-                  <span className="font-display text-xs uppercase tracking-widest font-semibold text-brand-navy/60">
+                  <span className="font-display text-xs uppercase tracking-widest font-semibold text-brand-navy/80">
                     Storybook Metaphor: {selectedPost.metaphor}
                   </span>
                 </div>
@@ -279,12 +279,12 @@ export default function BlogListingPage() {
                   className="p-1.5 hover:bg-brand-navy hover:text-brand-bg border border-architectural text-brand-navy transition-colors flex items-center justify-center focus:outline-none"
                   aria-label="Close dialog"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
 
               <div className="p-6 md:p-12 overflow-y-auto flex-grow max-w-3xl mx-auto leading-relaxed">
-                <div className="flex flex-wrap gap-4 items-center mb-6 text-xs text-brand-navy/60">
+                <div className="flex flex-wrap gap-4 items-center mb-6 text-xs text-brand-navy/80">
                   <span className="bg-brand-navy/5 border border-architectural px-3 py-1 uppercase tracking-wider text-brand-navy font-semibold">
                     {selectedPost.category}
                   </span>
@@ -389,12 +389,12 @@ export default function BlogListingPage() {
               <p className="font-body text-sm text-brand-navy/70 mb-2">
                 © {new Date().getFullYear()} Praise Oluwasakin. All rights reserved.
               </p>
-              <span className="font-body text-xs text-brand-navy/60">
+              <span className="font-body text-xs text-brand-navy/80">
                 Lagos, Nigeria
               </span>
             </div>
             <div className="flex flex-col gap-3">
-              <span className="font-body text-xs text-accent uppercase tracking-wider mb-2 font-bold">
+              <span className="font-body text-xs text-accent font-bold uppercase tracking-wider mb-2 font-bold">
                 Quick Navigation
               </span>
               {navItems.map((n) => (
@@ -414,7 +414,7 @@ export default function BlogListingPage() {
               </Link>
             </div>
             <div className="flex flex-col gap-3">
-              <span className="font-body text-xs text-accent uppercase tracking-wider mb-2 font-bold">
+              <span className="font-body text-xs text-accent font-bold uppercase tracking-wider mb-2 font-bold">
                 Connect
               </span>
               <div className="flex flex-wrap gap-2 max-w-[280px]">
@@ -425,7 +425,7 @@ export default function BlogListingPage() {
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
                 >
-                  <Linkedin className="w-5 h-5" />
+                  <Linkedin className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -434,7 +434,7 @@ export default function BlogListingPage() {
                   rel="noopener noreferrer"
                   aria-label="GitHub"
                 >
-                  <Github className="w-5 h-5" />
+                  <Github className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -443,7 +443,7 @@ export default function BlogListingPage() {
                   rel="noopener noreferrer"
                   aria-label="Upwork"
                 >
-                  <SiUpwork className="w-5 h-5" />
+                  <SiUpwork className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -452,21 +452,21 @@ export default function BlogListingPage() {
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
                 >
-                  <MessageCircle className="w-5 h-5" />
+                  <MessageCircle className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
                   href="sms:08139157598"
                   aria-label="iMessage / SMS"
                 >
-                  <MessageSquare className="w-5 h-5" />
+                  <MessageSquare className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
                   href="mailto:praiseoluwasakin@gmail.com"
                   aria-label="Email"
                 >
-                  <Mail className="w-5 h-5" />
+                  <Mail className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -475,7 +475,7 @@ export default function BlogListingPage() {
                   rel="noopener noreferrer"
                   aria-label="X (Twitter)"
                 >
-                  <FaXTwitter className="w-5 h-5" />
+                  <FaXTwitter className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -484,7 +484,7 @@ export default function BlogListingPage() {
                   rel="noopener noreferrer"
                   aria-label="Instagram"
                 >
-                  <Instagram className="w-5 h-5" />
+                  <Instagram className="w-5 h-5" aria-hidden="true" />
                 </a>
               </div>
             </div>

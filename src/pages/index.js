@@ -1,5 +1,6 @@
 "use client";
 import { Analytics } from "@vercel/analytics/next";
+import Image from "next/image";
 import { app, analytics } from "../firebase";
 import { logEvent } from "firebase/analytics";
 import Head from "next/head";
@@ -535,11 +536,7 @@ export default function PraisePortfolio() {
               className="flex items-center gap-2 font-display text-lg md:text-2xl font-bold text-brand-navy tracking-tight transition-opacity hover:opacity-80"
             >
               <div className="bg-[#22223b] rounded-full p-1 flex items-center justify-center">
-                <img
-                  src="/PO-Logo.png"
-                  alt="Logo"
-                  className="w-9 h-9 md:w-10 md:h-10 object-contain animate-pulse-subtle"
-                />
+                <Image src="/PO-Logo.png" alt="Logo" className="w-9 h-9 md:w-10 md:h-10 object-contain animate-pulse-subtle" width={80} height={80} priority />
               </div>
               <span>Praise Oluwasakin</span>
             </a>
@@ -584,9 +581,9 @@ export default function PraisePortfolio() {
                 }`}
               >
                 {mobileOpen ? (
-                  <X className="w-6 h-6" />
+                  <X aria-hidden="true" className="w-6 h-6" />
                 ) : (
-                  <Menu className="w-6 h-6" />
+                  <Menu aria-hidden="true" className="w-6 h-6" />
                 )}
               </span>
             </button>
@@ -652,7 +649,7 @@ export default function PraisePortfolio() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 bg-cta text-brand-bg px-6 py-3 font-body text-sm font-semibold hover:opacity-90 transition-all duration-300 hover:translate-y-[-1px]"
                       >
-                        <SiUpwork className="w-4 h-4" />
+                        <SiUpwork className="w-4 h-4" aria-hidden="true" />
                         Hire on Upwork
                       </a>
                       <a
@@ -661,14 +658,14 @@ export default function PraisePortfolio() {
                         className="inline-flex items-center gap-2 border border-brand-navy px-6 py-3 font-body text-sm font-semibold text-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-300"
                       >
                         Explore Archives
-                        <ArrowRight className="w-4 h-4" />
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </a>
                       <button
                         onClick={downloadResume}
                         className="inline-flex items-center gap-2 border border-brand-accent px-6 py-3 font-body text-sm font-semibold text-brand-navy hover:border-brand-navy transition-colors"
                       >
                         Download Resume
-                        <Download className="w-4 h-4" />
+                        <Download className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -682,7 +679,7 @@ export default function PraisePortfolio() {
             <ScrollReveal delay={80}>
               <div className="fixed-grid">
                 <div className="col-span-2 md:col-span-3 border-r border-architectural pr-4">
-                  <p className="font-body text-xs text-accent uppercase mb-2 tracking-wider">
+                  <p className="font-body text-xs text-accent font-bold uppercase mb-2 tracking-wider">
                     Performance
                   </p>
                   <p className="font-display text-[32px] font-bold text-brand-navy">
@@ -693,7 +690,7 @@ export default function PraisePortfolio() {
                   </p>
                 </div>
                 <div className="col-span-2 md:col-span-3 border-r border-architectural px-4">
-                  <p className="font-body text-xs text-accent uppercase mb-2 tracking-wider">
+                  <p className="font-body text-xs text-accent font-bold uppercase mb-2 tracking-wider">
                     Impact
                   </p>
                   <p className="font-display text-[32px] font-bold text-brand-navy">
@@ -708,7 +705,7 @@ export default function PraisePortfolio() {
                   </p>
                 </div>
                 <div className="col-span-2 md:col-span-3 border-r border-architectural px-4 mt-8 md:mt-0">
-                  <p className="font-body text-xs text-accent uppercase mb-2 tracking-wider">
+                  <p className="font-body text-xs text-accent font-bold uppercase mb-2 tracking-wider">
                     Client
                   </p>
                   <p className="font-display text-[32px] font-bold text-brand-navy">
@@ -719,7 +716,7 @@ export default function PraisePortfolio() {
                   </p>
                 </div>
                 <div className="col-span-2 md:col-span-3 pl-4 mt-8 md:mt-0">
-                  <p className="font-body text-xs text-accent uppercase mb-2 tracking-wider">
+                  <p className="font-body text-xs text-accent font-bold uppercase mb-2 tracking-wider">
                     Experience
                   </p>
                   <p className="font-display text-[32px] font-bold text-brand-navy">
@@ -739,11 +736,7 @@ export default function PraisePortfolio() {
               <div className="fixed-grid">
                 <div className="col-span-4 md:col-span-4">
                   <div className="mb-6 md:mb-8 overflow-hidden border border-architectural md:grayscale md:hover:grayscale-0 transition-all duration-500">
-                    <img
-                      src="/profile.webp"
-                      alt="Praise Oluwasakin (Praise Ibukunoluwa Oluwasakin) - Frontend & Shopify Developer"
-                      className="w-full h-auto object-cover object-top aspect-[4/5]"
-                    />
+                    <Image src="/profile.webp" alt="Praise Oluwasakin (Praise Ibukunoluwa Oluwasakin) - Frontend & Shopify Developer" className="w-full h-auto object-cover object-top aspect-[4/5]" width={768} height={959} sizes="(max-width: 768px) 100vw, 50vw" priority />
                   </div>
                   <h2 className="font-display text-2xl md:text-[32px] font-bold text-brand-navy mb-4">
                     Background
@@ -780,7 +773,7 @@ export default function PraisePortfolio() {
                   <h2 className="font-display text-2xl md:text-[32px] font-bold text-brand-navy mb-4">
                     The Build Standard
                   </h2>
-                  <p className="font-body text-xs text-accent uppercase mb-6 tracking-wider">
+                  <p className="font-body text-xs text-accent font-bold uppercase mb-6 tracking-wider">
                     How I Architect Digital Products
                   </p>
                   <p className="font-body text-sm text-brand-navy/80 leading-relaxed mb-6">
@@ -910,7 +903,7 @@ export default function PraisePortfolio() {
                       <h3 className="font-display text-2xl font-semibold mb-2 text-brand-navy">
                         Ignite Academy 2026
                       </h3>
-                      <p className="font-body text-xs text-accent uppercase mb-4 tracking-wider">
+                      <p className="font-body text-xs text-accent font-bold uppercase mb-4 tracking-wider">
                         JCINOAU Skills &amp; Development Directorate · 6-Week
                         Program
                       </p>
@@ -920,7 +913,7 @@ export default function PraisePortfolio() {
                         participants choose one core skill track and go deep
                         with hands-on, practical learning they can actually use.
                       </p>
-                      <p className="font-body text-xs text-accent uppercase mb-2 tracking-wider">
+                      <p className="font-body text-xs text-accent font-bold uppercase mb-2 tracking-wider">
                         Core Skill Tracks
                       </p>
                       <p className="font-body text-sm text-brand-navy leading-relaxed mb-4">
@@ -944,7 +937,7 @@ export default function PraisePortfolio() {
                       <h3 className="font-display text-2xl font-semibold mb-2 text-brand-navy">
                         Soft Skills Training (2025–2026)
                       </h3>
-                      <p className="font-body text-xs text-accent uppercase mb-4 tracking-wider">
+                      <p className="font-body text-xs text-accent font-bold uppercase mb-4 tracking-wider">
                         JCINOAU Skills &amp; Development Directorate · JCINOAU
                         Members &amp; OAU Students
                       </p>
@@ -956,7 +949,7 @@ export default function PraisePortfolio() {
                         aimed to help participants understand that soft skills
                         are just as important as hard skills.
                       </p>
-                      <p className="font-body text-xs text-accent uppercase mb-3 tracking-wider">
+                      <p className="font-body text-xs text-accent font-bold uppercase mb-3 tracking-wider">
                         Five Sessions · Five Speakers
                       </p>
                       <ul className="font-body text-sm text-brand-navy space-y-2">
@@ -1026,7 +1019,7 @@ export default function PraisePortfolio() {
                 {allProjects.length > 6 && (
                   <button
                     onClick={() => setShowAll((prev) => !prev)}
-                    className="font-body text-[10px] md:text-xs text-brand-navy hover:text-accent uppercase tracking-wider border-b border-transparent hover:border-accent transition-colors shrink-0"
+                    className="font-body text-[10px] md:text-xs text-brand-navy hover:text-accent font-bold uppercase tracking-wider border-b border-transparent hover:border-accent transition-colors shrink-0"
                   >
                     {showAll ? "Show Less" : `View All ${allProjects.length}`}
                   </button>
@@ -1041,7 +1034,7 @@ export default function PraisePortfolio() {
                     onKeyDown={(e) =>
                       p.url && e.key === "Enter" && window.open(p.url, "_blank")
                     }
-                    role={p.url ? "link" : "article"}
+                    role={p.url ? "button" : "article"}
                     tabIndex={p.url ? 0 : undefined}
                   >
                     <div className="h-28 sm:h-36 md:h-64 bg-brand-navy/10 relative overflow-hidden border-b border-architectural">
@@ -1062,7 +1055,7 @@ export default function PraisePortfolio() {
                       <div
                         className={`fallback-icon absolute inset-0 flex items-center justify-center bg-brand-accent/20 ${p.media ? "hidden" : ""}`}
                       >
-                        <p.Icon className="w-6 h-6 md:w-12 md:h-12 text-brand-accent" />
+                        <p.Icon aria-hidden="true" className="w-6 h-6 md:w-12 md:h-12 text-brand-accent" />
                       </div>
                     </div>
                     <div className="p-2.5 md:p-6 flex-grow flex flex-col justify-between bg-brand-bg group-hover:bg-brand-navy transition-colors duration-300">
@@ -1102,13 +1095,13 @@ export default function PraisePortfolio() {
                   <h2 className="font-display text-xl md:text-[32px] font-bold text-brand-navy">
                     E-Commerce & Frontend Insights
                   </h2>
-                  <p className="font-body text-xs text-accent uppercase tracking-wider mt-1.5">
+                  <p className="font-body text-xs text-accent font-bold uppercase tracking-wider mt-1.5">
                     Metaphor-driven storybooks explaining digital builds
                   </p>
                 </div>
                 <Link
                   href="/blog"
-                  className="font-body text-[10px] md:text-xs text-brand-navy hover:text-accent uppercase tracking-wider border-b border-transparent hover:border-accent transition-colors shrink-0"
+                  className="font-body text-[10px] md:text-xs text-brand-navy hover:text-accent font-bold uppercase tracking-wider border-b border-transparent hover:border-accent transition-colors shrink-0"
                 >
                   Explore All Articles
                 </Link>
@@ -1127,7 +1120,7 @@ export default function PraisePortfolio() {
                         <span className="text-[9px] uppercase tracking-wider text-accent group-hover:text-brand-bg/60 border border-accent group-hover:border-brand-bg/60 px-2 py-0.5">
                           {post.category}
                         </span>
-                        <span className="text-[10px] text-brand-navy/60 group-hover:text-brand-bg/50">
+                        <span className="text-[10px] text-brand-navy/80 group-hover:text-brand-bg/50">
                           {post.readTime}
                         </span>
                       </div>
@@ -1219,7 +1212,7 @@ export default function PraisePortfolio() {
                   <form onSubmit={handleFormSubmit} className="space-y-8">
                     <div>
                       <label
-                        className="block font-body text-xs text-accent uppercase mb-2 tracking-wider"
+                        className="block font-body text-xs text-accent font-bold uppercase mb-2 tracking-wider"
                         htmlFor="name"
                       >
                         Name
@@ -1235,7 +1228,7 @@ export default function PraisePortfolio() {
                     </div>
                     <div>
                       <label
-                        className="block font-body text-xs text-accent uppercase mb-2 tracking-wider"
+                        className="block font-body text-xs text-accent font-bold uppercase mb-2 tracking-wider"
                         htmlFor="email"
                       >
                         Email Address
@@ -1251,7 +1244,7 @@ export default function PraisePortfolio() {
                     </div>
                     <div>
                       <label
-                        className="block font-body text-xs text-accent uppercase mb-2 tracking-wider"
+                        className="block font-body text-xs text-accent font-bold uppercase mb-2 tracking-wider"
                         htmlFor="message"
                       >
                         Project Details
@@ -1278,7 +1271,7 @@ export default function PraisePortfolio() {
                       {formStatus.submitting
                         ? "Submitting Inquiry..."
                         : "Submit Inquiry"}
-                      <Send className="w-4 h-4" />
+                      <Send className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </form>
                 </div>
@@ -1297,11 +1290,7 @@ export default function PraisePortfolio() {
                 className="flex items-center gap-2 font-display text-[28px] md:text-[32px] font-bold text-brand-navy mb-4 transition-opacity hover:opacity-80"
               >
                 <div className="bg-[#22223b] rounded-full p-1 flex items-center justify-center">
-                  <img
-                    src="/PO-Logo.png"
-                    alt="Logo"
-                    className="w-9 h-9 md:w-10 md:h-10 object-contain animate-pulse-subtle"
-                  />
+                  <Image src="/PO-Logo.png" alt="Logo" className="w-9 h-9 md:w-10 md:h-10 object-contain animate-pulse-subtle" width={80} height={80} priority />
                 </div>
                 <span>Praise Oluwasakin</span>
               </a>
@@ -1309,12 +1298,12 @@ export default function PraisePortfolio() {
                 © {new Date().getFullYear()} Praise Oluwasakin. All rights
                 reserved.
               </p>
-              <span className="font-body text-xs text-brand-navy/60">
+              <span className="font-body text-xs text-brand-navy/80">
                 Lagos, Nigeria
               </span>
             </div>
             <div className="flex flex-col gap-3">
-              <span className="font-body text-xs text-accent uppercase tracking-wider mb-2 font-bold">
+              <span className="font-body text-xs text-accent font-bold uppercase tracking-wider mb-2 font-bold">
                 Quick Navigation
               </span>
               {navItems.map((n) => (
@@ -1336,7 +1325,7 @@ export default function PraisePortfolio() {
               </a>
             </div>
             <div className="flex flex-col gap-3">
-              <span className="font-body text-xs text-accent uppercase tracking-wider mb-2 font-bold">
+              <span className="font-body text-xs text-accent font-bold uppercase tracking-wider mb-2 font-bold">
                 Connect
               </span>
               <div className="flex flex-wrap gap-2 max-w-[280px]">
@@ -1348,7 +1337,7 @@ export default function PraisePortfolio() {
                   title="LinkedIn"
                   aria-label="LinkedIn"
                 >
-                  <Linkedin className="w-5 h-5" />
+                  <Linkedin className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -1358,7 +1347,7 @@ export default function PraisePortfolio() {
                   title="GitHub"
                   aria-label="GitHub"
                 >
-                  <Github className="w-5 h-5" />
+                  <Github className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -1368,7 +1357,7 @@ export default function PraisePortfolio() {
                   title="Upwork"
                   aria-label="Upwork"
                 >
-                  <SiUpwork className="w-5 h-5" />
+                  <SiUpwork className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -1378,7 +1367,7 @@ export default function PraisePortfolio() {
                   title="WhatsApp"
                   aria-label="WhatsApp"
                 >
-                  <MessageCircle className="w-5 h-5" />
+                  <MessageCircle className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -1386,7 +1375,7 @@ export default function PraisePortfolio() {
                   title="iMessage / SMS"
                   aria-label="iMessage / SMS"
                 >
-                  <MessageSquare className="w-5 h-5" />
+                  <MessageSquare className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -1394,7 +1383,7 @@ export default function PraisePortfolio() {
                   title="Email"
                   aria-label="Email"
                 >
-                  <Mail className="w-5 h-5" />
+                  <Mail className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -1404,7 +1393,7 @@ export default function PraisePortfolio() {
                   title="X (Twitter)"
                   aria-label="X (Twitter)"
                 >
-                  <FaXTwitter className="w-5 h-5" />
+                  <FaXTwitter className="w-5 h-5" aria-hidden="true" />
                 </a>
                 <a
                   className="w-10 h-10 flex items-center justify-center border border-architectural hover:border-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-200"
@@ -1414,7 +1403,7 @@ export default function PraisePortfolio() {
                   title="Instagram"
                   aria-label="Instagram"
                 >
-                  <Instagram className="w-5 h-5" />
+                  <Instagram className="w-5 h-5" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -1433,7 +1422,7 @@ export default function PraisePortfolio() {
               <div className="flex justify-between items-center px-6 py-4 border-b border-architectural bg-brand-bg sticky top-0 z-10">
                 <div className="flex items-center gap-2">
                   <BookOpen className="w-5 h-5 text-brand-accent" />
-                  <span className="font-display text-xs uppercase tracking-widest font-semibold text-brand-navy/60">
+                  <span className="font-display text-xs uppercase tracking-widest font-semibold text-brand-navy/80">
                     Storybook Metaphor: {selectedPost.metaphor}
                   </span>
                 </div>
@@ -1442,13 +1431,13 @@ export default function PraisePortfolio() {
                   className="p-1.5 hover:bg-brand-navy hover:text-brand-bg border border-architectural text-brand-navy transition-colors flex items-center justify-center focus:outline-none"
                   aria-label="Close dialog"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
 
               {/* Scrollable Blog Content */}
               <div className="p-6 md:p-12 overflow-y-auto max-w-3xl mx-auto leading-relaxed">
-                <div className="flex flex-wrap gap-4 items-center mb-6 text-xs text-brand-navy/60">
+                <div className="flex flex-wrap gap-4 items-center mb-6 text-xs text-brand-navy/80">
                   <span className="bg-brand-navy/5 border border-architectural px-3 py-1 uppercase tracking-wider text-brand-navy font-semibold">
                     {selectedPost.category}
                   </span>
@@ -1568,11 +1557,11 @@ export default function PraisePortfolio() {
               className="absolute top-[-10px] right-[-10px] p-1 hover:bg-brand-navy hover:text-brand-bg border border-architectural text-brand-navy transition-colors flex items-center justify-center focus:outline-none"
               aria-label="Close success popup"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" aria-hidden="true" />
             </button>
             <div className="flex flex-col items-center text-center mt-2">
               <div className="w-12 h-12 rounded-full border border-brand-navy flex items-center justify-center mb-4">
-                <Send className="w-6 h-6 text-brand-navy" />
+                <Send aria-hidden="true" className="w-6 h-6 text-brand-navy" />
               </div>
               <h3 className="font-display text-2xl font-bold mb-3">
                 Inquiry Initiated
@@ -1581,7 +1570,7 @@ export default function PraisePortfolio() {
                 I have received your message and will review it. I usually reply
                 within 24 hours.
               </p>
-              <p className="font-body text-xs text-brand-navy/60 leading-relaxed border-t border-architectural/50 pt-4 w-full">
+              <p className="font-body text-xs text-brand-navy/80 leading-relaxed border-t border-architectural/50 pt-4 w-full">
                 For urgent matters, feel free to reach out directly via WhatsApp
                 or email at{" "}
                 <a

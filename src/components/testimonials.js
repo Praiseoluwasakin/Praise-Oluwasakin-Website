@@ -44,7 +44,7 @@ const TestimonialCard = ({ item }) => (
           <p className="font-body font-semibold text-sm text-brand-navy">
             {item.name}
           </p>
-          <p className="font-body text-xs text-accent uppercase tracking-wider">
+          <p className="font-body text-xs text-accent font-bold uppercase tracking-wider">
             {item.role}
           </p>
         </div>
@@ -120,7 +120,7 @@ const Testimonials = () => {
             aria-label="Previous testimonial"
             className="w-10 h-10 md:w-11 md:h-11 border border-architectural flex items-center justify-center text-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-300 active:scale-95"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-5 h-5" aria-hidden="true" />
           </button>
 
           <div className="flex items-center gap-2">
@@ -145,7 +145,7 @@ const Testimonials = () => {
             aria-label="Next testimonial"
             className="w-10 h-10 md:w-11 md:h-11 border border-architectural flex items-center justify-center text-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-300 active:scale-95"
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 

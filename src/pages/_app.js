@@ -2,6 +2,17 @@
 import "@/styles/globals.css";
 import Head from "next/head";
 import { DefaultSeo } from "next-seo";
+import { Montserrat, Syne } from 'next/font/google';
+
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  display: 'swap',
+});
+
+const syne = Syne({
+  subsets: ['latin'],
+  display: 'swap',
+});
 
 const DEFAULT_SEO = {
   title: "Praise Oluwasakin | Frontend & Shopify Developer",
@@ -75,7 +86,9 @@ export default function App({ Component, pageProps }) {
         />
       </Head>
 
-      <Component {...pageProps} />
+      <main className={`${montserrat.className} ${syne.className}`}>
+        <Component {...pageProps} />
+      </main>
     </>
   );
 }

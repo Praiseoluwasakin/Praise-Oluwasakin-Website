@@ -1,8 +1,9 @@
 import Head from "next/head";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { NextSeo } from "next-seo";
 import { blogPosts } from "../data/blog";
 import Link from "next/link";
+import ThemeToggle from "@/components/theme-toggle";
 import {
   Menu,
   X,
@@ -37,6 +38,25 @@ export default function BlogListingPage() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [selectedPost, setSelectedPost] = useState(null);
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const categories = useMemo(
+    () => Array.from(new Set(blogPosts.map((p) => p.category))),
+    []
+  );
+
+  const filteredPosts = useMemo(
+    () =>
+      activeCategory === "All"
+        ? blogPosts
+        : blogPosts.filter((p) => p.category === activeCategory),
+    [activeCategory]
+  );
+
+  const showFeatured = activeCategory === "All" && filteredPosts.length > 0;
+  const featuredPost = showFeatured ? filteredPosts[0] : null;
+  const listPosts = showFeatured ? filteredPosts.slice(1) : filteredPosts;
+  const listOffset = showFeatured ? 2 : 1;
   const dialogRef = useRef(null);
 
   useEffect(() => {
@@ -142,6 +162,7 @@ export default function BlogListingPage() {
                   {n.label}
                 </Link>
               ))}
+              <ThemeToggle className="ml-1" />
               <Link
                 href="/#contact"
                 className="whitespace-nowrap px-4 xl:px-6 py-2 bg-cta text-brand-bg font-body text-[11px] xl:text-xs font-semibold hover:opacity-90 transition-all duration-300 hover:translate-y-[-1px]"
@@ -190,6 +211,12 @@ export default function BlogListingPage() {
                     {n.label}
                   </Link>
                 ))}
+                <div className="mobile-nav-link mt-2 flex items-center justify-between px-3 py-1">
+                  <span className="font-body text-sm font-semibold text-brand-navy">
+                    Appearance
+                  </span>
+                  <ThemeToggle />
+                </div>
                 <Link
                   href="/#contact"
                   className="mobile-nav-link mt-2 px-6 py-3 bg-cta text-brand-bg font-body text-sm font-semibold text-center"
@@ -202,61 +229,233 @@ export default function BlogListingPage() {
         </header>
 
         {/* Main Content */}
-        <main className="flex-grow pt-24 md:pt-32 pb-16 md:pb-24 px-4 md:px-16 max-w-[1280px] mx-auto w-full">
-          
-          {/* Header Title */}
-          <section className="mb-12 md:mb-20 text-center max-w-4xl mx-auto flex flex-col items-center">
-            <span className="font-body text-xs text-brand-accent uppercase tracking-widest font-semibold block mb-4 border border-brand-accent/30 px-4 py-1.5 rounded-full bg-brand-accent/5 animate-fade-in-up">
-              E-Commerce & Frontend Chronicles
-            </span>
-            <h1 className="font-display text-4xl sm:text-5xl md:text-[64px] font-extrabold text-brand-navy mb-6 leading-[1.1] tracking-tight animate-fade-in-up" style={{ animationDelay: '100ms' }}>
-              The Storybook of E-Commerce Architectures
+        <main className="flex-grow pt-24 md:pt-32 pb-16 md:pb-24 px-4 md:px-16 max-w-[1180px] mx-auto w-full">
+
+          {/* Masthead */}
+          <section className="mb-12 md:mb-16">
+            <div className="flex items-center gap-4 md:gap-6 mb-7">
+              <span className="font-body text-[10px] md:text-[11px] tracking-[0.32em] uppercase text-brand-accent font-semibold shrink-0">
+                The Storybook
+              </span>
+              <span className="h-px flex-grow bg-architectural/50" />
+              <span className="font-body text-[10px] md:text-[11px] tracking-[0.32em] uppercase text-brand-navy/45 shrink-0">
+                {blogPosts.length} Entries — Lagos
+              </span>
+            </div>
+
+            <h1 className="font-display text-[38px] sm:text-[54px] md:text-[76px] font-extrabold text-brand-navy leading-[0.97] tracking-[-0.022em] max-w-4xl animate-fade-in-up">
+              E‑commerce, told in{" "}
+              <span className="font-light italic text-brand-navy/80">metaphors</span>.
             </h1>
-            <p className="font-body text-base md:text-xl text-brand-navy/80 max-w-2xl leading-relaxed animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-              Complex topics broken down through physical metaphors: car engines, rubber ducks, Lagos apartments, and Balogun storefronts.
+
+            <p className="mt-6 md:mt-7 font-body text-base md:text-lg text-brand-navy/65 max-w-xl leading-relaxed animate-fade-in-up" style={{ animationDelay: "120ms" }}>
+              Field notes on Shopify performance, Klaviyo automation, Google SEO
+              and frontend engineering — each one explained through something you
+              can actually picture: a race car, a tireless postman, a market
+              stall in Balogun.
             </p>
-            <div className="w-24 h-[2px] bg-brand-accent/40 mt-8 mb-4"></div>
+
+            <div className="mt-9 md:mt-11 h-[3px] w-full bg-brand-navy" />
+            <div className="mt-[3px] h-px w-full bg-architectural/40" />
           </section>
 
-          {/* Blog Grid */}
-          <section className="mb-16">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-              {blogPosts.map((post) => (
-                <article
-                  key={post.slug}
-                  onClick={() => openPost(post)}
-                  className="border border-architectural flex flex-col justify-between p-6 bg-brand-bg hover:bg-brand-navy hover:-translate-y-1 transition-all duration-500 group cursor-pointer"
+          {/* Category filter */}
+          <section className="mb-12 md:mb-16">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:gap-x-8">
+              {["All", ...categories].map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`blog-filter font-body text-[11px] md:text-xs uppercase tracking-[0.2em] transition-colors duration-200 ${
+                    activeCategory === cat
+                      ? "is-active text-brand-navy font-semibold"
+                      : "text-brand-navy/40 hover:text-brand-navy/70 font-medium"
+                  }`}
                 >
-                  <div>
-                    <div className="flex justify-between items-center mb-4">
-                      <span className="text-[10px] uppercase tracking-wider text-brand-accent font-semibold border border-brand-accent px-2.5 py-1 transition-colors duration-500">
-                        {post.category}
-                      </span>
-                      <span className="text-xs text-brand-navy/80 group-hover:text-brand-bg/60 flex items-center gap-1 font-medium bg-brand-navy/5 group-hover:bg-brand-bg/10 px-2 py-1 rounded-md transition-colors duration-500">
-                        <Clock className="w-3.5 h-3.5" />
-                        {post.readTime}
-                      </span>
-                    </div>
-
-                    <h2 className="font-display text-xl md:text-2xl font-bold mb-3 text-brand-navy group-hover:text-brand-bg transition-colors duration-500 leading-tight">
-                      {post.title}
-                    </h2>
-                    
-                    <p className="font-body text-sm text-brand-navy/70 group-hover:text-brand-bg/80 transition-colors duration-500 line-clamp-4 leading-relaxed mb-6">
-                      {post.excerpt}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-sm font-bold tracking-wide text-brand-navy group-hover:text-brand-bg transition-colors pt-4 border-t border-brand-navy/10 group-hover:border-brand-bg/20 mt-auto duration-500">
-                    <span>Read Article</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1.5" />
-                  </div>
-                </article>
+                  {cat}
+                </button>
               ))}
             </div>
           </section>
 
+          {/* Featured entry */}
+          {featuredPost && (
+            <section className="mb-14 md:mb-20">
+              <article
+                onClick={() => openPost(featuredPost)}
+                onKeyDown={(e) => e.key === "Enter" && openPost(featuredPost)}
+                role="button"
+                tabIndex={0}
+                className="blog-feature group grid md:grid-cols-12 gap-5 md:gap-10 items-start cursor-pointer"
+              >
+                <div className="md:col-span-2">
+                  <span className="font-display text-[52px] md:text-[76px] font-extrabold text-brand-navy/12 leading-none select-none">
+                    01
+                  </span>
+                </div>
+
+                <div className="md:col-span-10">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-4 font-body text-[10px] md:text-[11px] uppercase tracking-[0.22em]">
+                    <span className="text-brand-accent font-semibold">
+                      {featuredPost.category}
+                    </span>
+                    <span className="w-1 h-1 rounded-full bg-brand-navy/25" />
+                    <span className="text-brand-navy/45">{featuredPost.readTime}</span>
+                    <span className="w-1 h-1 rounded-full bg-brand-navy/25" />
+                    <span className="text-brand-navy/45">{featuredPost.date}</span>
+                  </div>
+
+                  <h2 className="font-display text-[26px] sm:text-4xl md:text-[50px] font-bold text-brand-navy leading-[1.04] tracking-[-0.018em] max-w-4xl">
+                    <span className="blog-line">{featuredPost.title}</span>
+                  </h2>
+
+                  <p className="mt-4 md:mt-5 font-body text-[15px] md:text-lg text-brand-navy/65 max-w-2xl leading-relaxed">
+                    {featuredPost.excerpt}
+                  </p>
+
+                  <div className="mt-6 inline-flex items-center gap-2.5 font-body text-[11px] uppercase tracking-[0.22em] font-semibold text-brand-navy">
+                    Read the storybook
+                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-2" />
+                  </div>
+                </div>
+              </article>
+            </section>
+          )}
+
+          {/* The index */}
+          <section className="mb-4">
+            {listPosts.length === 0 && !featuredPost ? (
+              <p className="font-body text-sm text-brand-navy/50 py-12 border-t border-architectural/40">
+                No entries in this category yet.
+              </p>
+            ) : (
+              <ol className="border-b border-architectural/40">
+                {listPosts.map((post, i) => (
+                  <li key={post.slug}>
+                    <article
+                      onClick={() => openPost(post)}
+                      onKeyDown={(e) => e.key === "Enter" && openPost(post)}
+                      role="button"
+                      tabIndex={0}
+                      className="blog-row group grid md:grid-cols-12 gap-x-4 md:gap-x-10 gap-y-2 items-baseline py-7 md:py-9 border-t border-architectural/40 cursor-pointer"
+                    >
+                      <div className="md:col-span-2">
+                        <span className="font-display text-xl md:text-[24px] font-bold text-brand-navy/25 group-hover:text-brand-accent transition-colors duration-300 tabular-nums">
+                          {String(i + listOffset).padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      <div className="md:col-span-7">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2 font-body text-[9px] md:text-[10px] uppercase tracking-[0.22em]">
+                          <span className="text-brand-accent font-semibold">
+                            {post.category}
+                          </span>
+                          <span className="text-brand-navy/35">·</span>
+                          <span className="text-brand-navy/40">{post.metaphor}</span>
+                        </div>
+
+                        <h3 className="font-display text-lg md:text-[26px] font-bold text-brand-navy leading-snug tracking-[-0.012em]">
+                          <span className="blog-line">{post.title}</span>
+                        </h3>
+
+                        <p className="mt-2.5 font-body text-[13px] md:text-[15px] text-brand-navy/55 leading-relaxed line-clamp-2 max-w-2xl">
+                          {post.excerpt}
+                        </p>
+                      </div>
+
+                      <div className="md:col-span-3 flex items-center md:flex-col md:items-end justify-between md:justify-start gap-2 md:h-full">
+                        <span className="font-body text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-brand-navy/40 flex items-center gap-1.5">
+                          <Clock className="w-3.5 h-3.5" />
+                          {post.readTime}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 font-body text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-semibold text-brand-navy transition-all duration-300 md:opacity-0 md:translate-x-2 md:group-hover:opacity-100 md:group-hover:translate-x-0 md:mt-auto">
+                          Read
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                    </article>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+
+          {/* Closing note */}
+          <section className="mt-16 md:mt-24 flex flex-col items-start gap-5">
+            <p className="font-display text-lg md:text-2xl italic text-brand-navy/70 max-w-lg leading-relaxed">
+              New entries land whenever a build ships. Running a store that needs
+              one of these fixes?
+            </p>
+            <Link
+              href="/#contact"
+              className="inline-flex items-center gap-2.5 bg-cta text-brand-bg font-body text-[11px] uppercase tracking-[0.22em] font-semibold px-7 py-4 hover:opacity-90 transition-opacity"
+            >
+              Start a conversation
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </section>
+
         </main>
+
+        <style jsx>{`
+          .blog-line {
+            background-image: linear-gradient(
+              currentColor,
+              currentColor
+            );
+            background-position: 0 100%;
+            background-repeat: no-repeat;
+            background-size: 0% 1px;
+            transition: background-size 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+            padding-bottom: 2px;
+          }
+          .blog-feature:hover .blog-line,
+          .blog-feature:focus-visible .blog-line,
+          .blog-row:hover .blog-line,
+          .blog-row:focus-visible .blog-line {
+            background-size: 100% 1px;
+          }
+          .blog-row {
+            transition: padding-left 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+          }
+          @media (min-width: 768px) {
+            .blog-row:hover,
+            .blog-row:focus-visible {
+              padding-left: 0.75rem;
+            }
+          }
+          .blog-filter {
+            position: relative;
+            padding-bottom: 4px;
+          }
+          .blog-filter::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 1px;
+            width: 100%;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+          }
+          .blog-filter.is-active::after {
+            transform: scaleX(1);
+          }
+          .blog-feature:focus-visible,
+          .blog-row:focus-visible {
+            outline: none;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .blog-line,
+            .blog-row,
+            .blog-filter::after {
+              transition: none;
+            }
+          }
+        `}</style>
 
         {/* Blog Reader Modal */}
         <dialog

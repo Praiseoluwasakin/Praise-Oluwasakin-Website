@@ -1,0 +1,461 @@
+{% doc %}
+  @prompt
+    Rebuild this block to match the reference HTML file "colette-product-subscription-section.html" exactly:
+    same class structure (suffixed per-block for safe scoping), same CSS values, same AG1-style pricing
+    layout (banner tag, was/now price, per-day price, expandable detail list), same two-slide photo
+    carousel with thumbnails, same checkout button + reassurance line + placeholder rating line, and the
+    same click-to-select JS behavior. Turn the hardcoded content into editable block settings following the
+    established pattern (image pickers for photos, text/textarea fields for copy, color settings for the
+    palette). Add tablet and mobile responsive breakpoints, since the reference HTML has none: single column
+    under ~880px, image on top full width, pricing stacked below, thumbnails and reassurance text centered
+    and wrapping cleanly, with additional refinements under ~480px for small phones. Do not change any of
+    the values, layout logic, or copy from the reference — only make it dynamic and responsive.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,0,700;9..144,1,400;9..144,1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+{% style %}
+  .hero-{{ ai_gen_id }} {
+    --terra: {{ block.settings.terra_color }};
+    --terra-d: {{ block.settings.terra_dark_color }};
+    --cream: {{ block.settings.cream_color }};
+    --cream2: {{ block.settings.cream2_color }};
+    --green: {{ block.settings.green_color }};
+    --green-d: {{ block.settings.green_dark_color }};
+    --ink: {{ block.settings.ink_color }};
+    --mid: {{ block.settings.mid_color }};
+    --line: color-mix(in srgb, var(--terra) 16%, transparent);
+    --gold: {{ block.settings.gold_color }};
+
+    font-family: "Jost", sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 300;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.65;
+  }
+  .hero-{{ ai_gen_id }} h1 { font-family: "Fraunces", serif; font-weight: 400; line-height: 1.12; letter-spacing: -.01em; }
+  .hero-{{ ai_gen_id }} img { display: block; max-width: 100%; }
+  .hero-{{ ai_gen_id }} em { font-style: italic; }
+
+  /* HERO */
+  .hero-{{ ai_gen_id }} {
+    max-width: {{ block.settings.max_width }}px;
+    margin: 0 auto;
+    padding: {{ block.settings.padding_top }}px {{ block.settings.padding_sides }}px {{ block.settings.padding_bottom }}px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: {{ block.settings.grid_gap }}px;
+    align-items: start;
+  }
+
+  .product-label-{{ ai_gen_id }} { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--terra); font-weight: 500; text-align: center; margin-bottom: 16px; }
+
+  .hero-photo-{{ ai_gen_id }} { border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px -30px rgba(142,52,41,.4); aspect-ratio: 3/4; background: var(--cream2); position: relative; }
+  .hero-photo-{{ ai_gen_id }} img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .hp-track-{{ ai_gen_id }} { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .hp-track-{{ ai_gen_id }}::-webkit-scrollbar { display: none; }
+  .hp-slide-{{ ai_gen_id }} { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; }
+  .hp-slide-{{ ai_gen_id }}.hp-creative-{{ ai_gen_id }} { background: #743214; }
+  .hp-slide-{{ ai_gen_id }}.hp-creative-{{ ai_gen_id }} img { object-fit: cover; }
+  .hp-dots-{{ ai_gen_id }} { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 7px; z-index: 2; }
+  .hp-dot-{{ ai_gen_id }} { width: 7px; height: 7px; border-radius: 50%; background: rgba(246,240,228,.55); cursor: pointer; transition: background .2s, transform .2s; }
+  .hp-dot-{{ ai_gen_id }}.is-active { background: var(--cream); transform: scale(1.25); }
+  .hp-thumbs-{{ ai_gen_id }} { display: flex; gap: 10px; margin-top: 12px; justify-content: center; }
+  .hp-thumb-{{ ai_gen_id }} { width: 64px; aspect-ratio: 3/4; padding: 0; border: 2px solid transparent; border-radius: 9px; overflow: hidden; cursor: pointer; background: var(--cream2); opacity: .6; transition: opacity .2s, border-color .2s; box-shadow: 0 6px 16px -10px rgba(142,52,41,.5); }
+  .hp-thumb-{{ ai_gen_id }} img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hp-thumb-{{ ai_gen_id }}.is-active { opacity: 1; border-color: var(--terra); }
+  .hp-thumb-{{ ai_gen_id }}:hover { opacity: 1; }
+
+  .hero-info-{{ ai_gen_id }} { max-width: 420px; }
+
+  .hero-{{ ai_gen_id }} h1 em { color: var(--terra); }
+  .ritual-label-{{ ai_gen_id }} { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--terra); font-weight: 500; margin-bottom: 14px; text-align: center; }
+  .ritual-format-{{ ai_gen_id }} { font-size: 12.5px; color: var(--mid); text-align: center; margin-top: -8px; margin-bottom: 16px; }
+  .benefit-row-{{ ai_gen_id }} { display: flex; gap: 28px; margin-bottom: 26px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .benefit-row-{{ ai_gen_id }} .b-{{ ai_gen_id }} { display: flex; align-items: center; gap: 9px; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--green); font-weight: 500; }
+  .benefit-row-{{ ai_gen_id }} .b-{{ ai_gen_id }} i { color: var(--terra); font-style: normal; font-size: 18px; }
+
+  /* AG1-style pricing block */
+  .pricing-block-{{ ai_gen_id }} { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .price-opt-{{ ai_gen_id }} { border: 1.5px solid rgba(142,52,41,.2); border-radius: 12px; cursor: pointer; transition: .2s; overflow: hidden; background: #fff; }
+  .price-opt-{{ ai_gen_id }}:hover { border-color: var(--terra); }
+  .price-opt-{{ ai_gen_id }}.selected { border-color: var(--terra); box-shadow: 0 4px 16px -8px rgba(142,52,41,.35); }
+  .price-opt-head-{{ ai_gen_id }} { display: flex; align-items: center; gap: 12px; padding: 16px 18px; }
+  .po-radio-{{ ai_gen_id }} { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--terra); flex-shrink: 0; position: relative; }
+  .price-opt-{{ ai_gen_id }}.selected .po-radio-{{ ai_gen_id }}::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--terra); }
+  .po-info-{{ ai_gen_id }} { flex: 1; }
+  .po-name-{{ ai_gen_id }} { display: flex; align-items: center; gap: 8px; font-family: "Fraunces", serif; font-size: 16px; color: var(--green); font-weight: 500; margin-bottom: 2px; }
+  .po-tag-{{ ai_gen_id }} { background: var(--green); color: var(--cream); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; font-family: "Jost", sans-serif; }
+  .po-savetag-{{ ai_gen_id }} { background: var(--terra); color: var(--cream); font-family: "Jost", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+  .po-banner-{{ ai_gen_id }} { background: var(--green); color: var(--gold); text-align: center; font-family: "Jost", sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 9px 12px; }
+  .po-desc-{{ ai_gen_id }} { font-size: 12px; color: var(--mid); }
+  .po-benefit-{{ ai_gen_id }} { font-size: 12.5px; color: var(--green); font-style: italic; font-family: "Fraunces", serif; margin: 2px 0 4px; line-height: 1.4; }
+  .po-save-{{ ai_gen_id }} { display: inline-block; margin-top: 7px; font-family: "Fraunces", serif; font-size: 26px; font-weight: 600; color: var(--terra); line-height: 1; letter-spacing: -.01em; }
+  .po-price-{{ ai_gen_id }} { text-align: right; line-height: 1.2; }
+  .po-price-{{ ai_gen_id }} .now-{{ ai_gen_id }} { font-family: "Fraunces", serif; font-size: 22px; color: var(--ink); font-weight: 500; }
+  .po-price-{{ ai_gen_id }} .was-{{ ai_gen_id }} { font-size: 13px; color: #B5A08F; text-decoration: line-through; margin-right: 4px; }
+  .po-price-{{ ai_gen_id }} .per-{{ ai_gen_id }} { font-size: 12px; color: var(--ink); display: block; margin-top: 3px; font-weight: 500; }
+  .po-price-{{ ai_gen_id }} .per-{{ ai_gen_id }} small { display: block; font-size: 10px; color: var(--mid); font-weight: 400; letter-spacing: .03em; margin-top: 1px; }
+
+  /* details section (visible only on selected) */
+  .price-opt-details-{{ ai_gen_id }} { background: var(--cream2); padding: 14px 18px 14px 50px; border-top: 1px solid var(--line); display: none; }
+  .price-opt-{{ ai_gen_id }}.selected .price-opt-details-{{ ai_gen_id }} { display: block; }
+  .detail-list-{{ ai_gen_id }} { list-style: none; display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; }
+  .detail-list-{{ ai_gen_id }} li { font-size: 13px; color: var(--ink); display: flex; align-items: center; gap: 9px; }
+  .detail-list-{{ ai_gen_id }} li::before { content: "✓"; color: var(--terra); font-weight: 600; flex-shrink: 0; }
+
+  .simple-sep-{{ ai_gen_id }} { height: 1px; background: var(--line); margin: 6px 0; }
+
+  .checkout-wrap-{{ ai_gen_id }} { margin-top: 14px; }
+  .btn-checkout-{{ ai_gen_id }} { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; background: var(--terra); color: var(--cream); border: none; border-radius: 40px; padding: 15px 28px; cursor: pointer; text-decoration: none; transition: .2s; box-shadow: 0 10px 24px -12px rgba(142,52,41,.5); }
+  .btn-checkout-{{ ai_gen_id }}:hover { background: var(--terra-d); transform: translateY(-1px); }
+  .checkout-label-{{ ai_gen_id }} { font-family: "Jost", sans-serif; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+  .checkout-arrow-{{ ai_gen_id }} { font-size: 16px; transition: .2s; opacity: .85; }
+  .btn-checkout-{{ ai_gen_id }}:hover .checkout-arrow-{{ ai_gen_id }} { transform: translateX(3px); }
+  .checkout-reassure-{{ ai_gen_id }} { display: flex; justify-content: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+  .checkout-reassure-{{ ai_gen_id }} span { font-size: 11.5px; color: var(--mid); }
+  .checkout-rating-{{ ai_gen_id }} { display: flex; justify-content: center; align-items: center; gap: 9px; margin-top: 11px; }
+  .checkout-stars-{{ ai_gen_id }} { color: var(--gold); font-size: 14px; letter-spacing: 2px; }
+  .checkout-rating-tx-{{ ai_gen_id }} { font-size: 11.5px; letter-spacing: .04em; color: var(--mid); }
+  .checkout-rating-tx-{{ ai_gen_id }} strong { color: var(--ink); font-weight: 600; }
+
+  /* ingredient row */
+  .ing-hero-{{ ai_gen_id }} { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin-bottom: 26px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ing-hero-{{ ai_gen_id }} .ih-{{ ai_gen_id }} { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .ing-hero-{{ ai_gen_id }} .ih-{{ ai_gen_id }} .ic-{{ ai_gen_id }} { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; color: var(--terra); font-size: 19px; }
+  .ing-hero-{{ ai_gen_id }} .ih-{{ ai_gen_id }} .nm-{{ ai_gen_id }} { font-family: "Fraunces", serif; font-size: 13px; color: var(--green); line-height: 1.15; }
+  .ing-hero-{{ ai_gen_id }} .ih-{{ ai_gen_id }} .rl-{{ ai_gen_id }} { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--mid); }
+
+  .hero-eyebrow-{{ ai_gen_id }} { font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--terra); font-weight: 500; margin-bottom: 14px; }
+  .hero-{{ ai_gen_id }} h1 { font-size: 42px; color: var(--green); margin-bottom: 14px; }
+  .hero-sub-{{ ai_gen_id }} { font-size: 14.5px; color: var(--ink); margin-bottom: 28px; line-height: 1.7; font-weight: 400; }
+
+  .btn-subscribe-{{ ai_gen_id }} { display: block; width: 100%; background: var(--terra); color: var(--cream); border: none; border-radius: 14px; padding: 22px 20px 18px; cursor: pointer; text-decoration: none; transition: .2s; text-align: center; box-shadow: 0 14px 30px -14px rgba(142,52,41,.6); }
+  .btn-subscribe-{{ ai_gen_id }}:hover { background: var(--terra-d); transform: translateY(-1px); }
+  .btn-subscribe-{{ ai_gen_id }} .main-{{ ai_gen_id }} { display: block; font-family: "Jost", sans-serif; font-size: 17px; letter-spacing: .07em; text-transform: uppercase; font-weight: 500; }
+  .btn-subscribe-{{ ai_gen_id }} .sub-{{ ai_gen_id }} { display: block; font-size: 12.5px; letter-spacing: .02em; opacity: .95; margin-top: 7px; text-transform: none; font-weight: 400; }
+
+  .buy-btn-{{ ai_gen_id }} { display: block; width: 100%; background: var(--terra); color: var(--cream); text-align: center; border: none; border-radius: 40px; padding: 16px; font-family: "Jost", sans-serif; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: .2s; margin-bottom: 9px; font-weight: 400; }
+  .buy-btn-{{ ai_gen_id }}:hover { background: var(--terra-d); }
+  .buy-btn-{{ ai_gen_id }}.alt-{{ ai_gen_id }} { background: transparent; color: var(--terra); border: 1.5px solid var(--terra); }
+  .buy-btn-{{ ai_gen_id }}.alt-{{ ai_gen_id }}:hover { background: var(--terra); color: var(--cream); }
+  .ship-line-{{ ai_gen_id }} { text-align: center; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-top: 14px; font-weight: 500; }
+
+  /* ============ RESPONSIVE (added — reference file had none) ============ */
+  @media screen and (max-width: 880px) {
+    .hero-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: {{ block.settings.padding_top }}px 20px {{ block.settings.padding_bottom }}px;
+    }
+    .hero-info-{{ ai_gen_id }} { max-width: 100%; }
+    .hero-{{ ai_gen_id }} h1 { font-size: 34px; text-align: center; }
+    .hero-eyebrow-{{ ai_gen_id }} { text-align: center; }
+    .hero-sub-{{ ai_gen_id }} { text-align: center; }
+    .checkout-reassure-{{ ai_gen_id }} { gap: 14px; }
+  }
+
+  @media screen and (max-width: 480px) {
+    .hero-{{ ai_gen_id }} { padding: {{ block.settings.padding_top }}px 16px {{ block.settings.padding_bottom }}px; gap: 24px; }
+    .hero-{{ ai_gen_id }} h1 { font-size: 28px; }
+    .ritual-label-{{ ai_gen_id }} { font-size: 10px; }
+    .hp-thumb-{{ ai_gen_id }} { width: 52px; }
+    .hp-thumbs-{{ ai_gen_id }} { gap: 8px; }
+    .price-opt-head-{{ ai_gen_id }} { flex-wrap: wrap; padding: 14px 14px; }
+    .po-price-{{ ai_gen_id }} { text-align: left; width: 100%; margin-left: 32px; }
+    .po-name-{{ ai_gen_id }} { font-size: 15px; }
+    .price-opt-details-{{ ai_gen_id }} { padding: 12px 14px 12px 14px; }
+    .checkout-reassure-{{ ai_gen_id }} { gap: 10px; flex-direction: column; align-items: center; }
+    .checkout-label-{{ ai_gen_id }} { font-size: 12.5px; letter-spacing: .1em; }
+    .btn-checkout-{{ ai_gen_id }} { padding: 14px 20px; }
+  }
+{% endstyle %}
+
+<section class="hero-{{ ai_gen_id }}" id="ColetteHero-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="hero-left-col-{{ ai_gen_id }}">
+    <div class="hero-photo-{{ ai_gen_id }}">
+      <div class="hp-track-{{ ai_gen_id }}">
+        <div class="hp-slide-{{ ai_gen_id }}">
+          {% if block.settings.product_image_1 %}
+            <img
+              src="{{ block.settings.product_image_1 | image_url: width: 1200 }}"
+              alt="{{ block.settings.product_image_1.alt | escape }}"
+              loading="lazy"
+              width="{{ block.settings.product_image_1.width }}"
+              height="{{ block.settings.product_image_1.height }}"
+            >
+          {% else %}
+            {{ 'product-1' | placeholder_svg_tag }}
+          {% endif %}
+        </div>
+        <div class="hp-slide-{{ ai_gen_id }} hp-creative-{{ ai_gen_id }}">
+          {% if block.settings.product_image_2 %}
+            <img
+              src="{{ block.settings.product_image_2 | image_url: width: 1200 }}"
+              alt="{{ block.settings.product_image_2.alt | escape }}"
+              loading="lazy"
+              width="{{ block.settings.product_image_2.width }}"
+              height="{{ block.settings.product_image_2.height }}"
+            >
+          {% else %}
+            {{ 'product-2' | placeholder_svg_tag }}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="hp-thumbs-{{ ai_gen_id }}">
+      <button type="button" class="hp-thumb-{{ ai_gen_id }} is-active" data-i="0" aria-label="Product photo">
+        {% if block.settings.product_image_1 %}
+          <img src="{{ block.settings.product_image_1 | image_url: width: 200 }}" alt="{{ block.settings.product_image_1.alt | escape }}">
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag }}
+        {% endif %}
+      </button>
+      <button type="button" class="hp-thumb-{{ ai_gen_id }}" data-i="1" aria-label="What's inside">
+        {% if block.settings.product_image_2 %}
+          <img src="{{ block.settings.product_image_2 | image_url: width: 200 }}" alt="{{ block.settings.product_image_2.alt | escape }}">
+        {% else %}
+          {{ 'product-2' | placeholder_svg_tag }}
+        {% endif %}
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-info-{{ ai_gen_id }}">
+
+    <div class="ritual-label-{{ ai_gen_id }}">{{ block.settings.ritual_label }}</div>
+    <div class="ritual-format-{{ ai_gen_id }}">{{ block.settings.ritual_format }}</div>
+
+    <div class="pricing-block-{{ ai_gen_id }}">
+
+      <!-- OPTION 1 : Subscribe single -->
+      <div class="price-opt-{{ ai_gen_id }} selected" id="opt1-{{ ai_gen_id }}" data-opt="1">
+        {% if block.settings.opt1_banner != blank %}
+          <div class="po-banner-{{ ai_gen_id }}">{{ block.settings.opt1_banner }}</div>
+        {% endif %}
+        <div class="price-opt-head-{{ ai_gen_id }}">
+          <span class="po-radio-{{ ai_gen_id }}"></span>
+          <div class="po-info-{{ ai_gen_id }}">
+            <div class="po-name-{{ ai_gen_id }}">{{ block.settings.opt1_name }}</div>
+            <div class="po-benefit-{{ ai_gen_id }}">{{ block.settings.opt1_benefit }}</div>
+            <div class="po-desc-{{ ai_gen_id }}">{{ block.settings.opt1_desc }}</div>
+          </div>
+          <div class="po-price-{{ ai_gen_id }}">
+            <span><span class="was-{{ ai_gen_id }}">{{ block.settings.opt1_price_was }}</span><span class="now-{{ ai_gen_id }}">{{ block.settings.opt1_price_now }}</span></span>
+            <span class="per-{{ ai_gen_id }}">{{ block.settings.opt1_price_per }}<small>{{ block.settings.opt1_price_note }}</small></span>
+          </div>
+        </div>
+        <div class="price-opt-details-{{ ai_gen_id }}">
+          <ul class="detail-list-{{ ai_gen_id }}">
+            {% if block.settings.opt1_detail_1 != blank %}<li>{{ block.settings.opt1_detail_1 }}</li>{% endif %}
+            {% if block.settings.opt1_detail_2 != blank %}<li>{{ block.settings.opt1_detail_2 }}</li>{% endif %}
+            {% if block.settings.opt1_detail_3 != blank %}<li>{{ block.settings.opt1_detail_3 }}</li>{% endif %}
+            {% if block.settings.opt1_detail_4 != blank %}<li>{{ block.settings.opt1_detail_4 }}</li>{% endif %}
+          </ul>
+        </div>
+      </div>
+
+      <!-- OPTION 2 : Duo pack -->
+      <div class="price-opt-{{ ai_gen_id }}" id="opt2-{{ ai_gen_id }}" data-opt="2">
+        {% if block.settings.opt2_banner != blank %}
+          <div class="po-banner-{{ ai_gen_id }}">{{ block.settings.opt2_banner }}</div>
+        {% endif %}
+        <div class="price-opt-head-{{ ai_gen_id }}">
+          <span class="po-radio-{{ ai_gen_id }}"></span>
+          <div class="po-info-{{ ai_gen_id }}">
+            <div class="po-name-{{ ai_gen_id }}">{{ block.settings.opt2_name }}</div>
+            <div class="po-benefit-{{ ai_gen_id }}">{{ block.settings.opt2_benefit }}</div>
+            <div class="po-desc-{{ ai_gen_id }}">{{ block.settings.opt2_desc }}</div>
+          </div>
+          <div class="po-price-{{ ai_gen_id }}">
+            <span><span class="was-{{ ai_gen_id }}">{{ block.settings.opt2_price_was }}</span><span class="now-{{ ai_gen_id }}">{{ block.settings.opt2_price_now }}</span></span>
+            <span class="per-{{ ai_gen_id }}">{{ block.settings.opt2_price_per }}<small>{{ block.settings.opt2_price_note }}</small></span>
+          </div>
+        </div>
+        <div class="price-opt-details-{{ ai_gen_id }}">
+          <ul class="detail-list-{{ ai_gen_id }}">
+            {% if block.settings.opt2_detail_1 != blank %}<li>{{ block.settings.opt2_detail_1 }}</li>{% endif %}
+            {% if block.settings.opt2_detail_2 != blank %}<li>{{ block.settings.opt2_detail_2 }}</li>{% endif %}
+            {% if block.settings.opt2_detail_3 != blank %}<li>{{ block.settings.opt2_detail_3 }}</li>{% endif %}
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- simple line separator -->
+    <div class="simple-sep-{{ ai_gen_id }}"></div>
+
+    <!-- OPTION 3 : One-time -->
+    <div class="price-opt-{{ ai_gen_id }}" id="opt3-{{ ai_gen_id }}" data-opt="3" style="margin-bottom:16px">
+      <div class="price-opt-head-{{ ai_gen_id }}">
+        <span class="po-radio-{{ ai_gen_id }}"></span>
+        <div class="po-info-{{ ai_gen_id }}">
+          <div class="po-name-{{ ai_gen_id }}">{{ block.settings.opt3_name }}</div>
+          <div class="po-desc-{{ ai_gen_id }}">{{ block.settings.opt3_desc }}</div>
+        </div>
+        <div class="po-price-{{ ai_gen_id }}">
+          <span><span class="now-{{ ai_gen_id }}">{{ block.settings.opt3_price_now }}</span></span>
+          <span class="per-{{ ai_gen_id }}">{{ block.settings.opt3_price_per }}</span>
+        </div>
+      </div>
+      <div class="price-opt-details-{{ ai_gen_id }}">
+        <ul class="detail-list-{{ ai_gen_id }}">
+          {% if block.settings.opt3_detail_1 != blank %}<li>{{ block.settings.opt3_detail_1 }}</li>{% endif %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="checkout-wrap-{{ ai_gen_id }}">
+      <a href="{{ block.settings.checkout_link | default: '#' }}" class="btn-checkout-{{ ai_gen_id }}" id="main-btn-{{ ai_gen_id }}">
+        <span class="checkout-label-{{ ai_gen_id }}">{{ block.settings.opt1_checkout_label }}</span>
+        <span class="checkout-arrow-{{ ai_gen_id }}">→</span>
+      </a>
+      <div class="checkout-reassure-{{ ai_gen_id }}">
+        <span>✓ {{ block.settings.reassure_1 }}</span>
+        <span>✓ {{ block.settings.reassure_2 }}</span>
+        <span>✓ {{ block.settings.reassure_3 }}</span>
+      </div>
+      <!-- PLACEHOLDER DESIGN — NE PAS METTRE EN LIGNE : chiffres fictifs. À remplacer par de vrais avis (testeurs identifiés comme tels, validation Vanina) avant tout lancement. Risque FTC si publié tel quel. -->
+      <div class="checkout-rating-{{ ai_gen_id }}">
+        <span class="checkout-stars-{{ ai_gen_id }}">★★★★★</span>
+        <span class="checkout-rating-tx-{{ ai_gen_id }}"><strong>{{ block.settings.rating_score }}</strong> / 5 · {{ block.settings.rating_count }} reviews</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    var root = document.getElementById('ColetteHero-{{ ai_gen_id }}');
+    if (!root) return;
+
+    var opts = {
+      1: { btn: {{ block.settings.opt1_checkout_label | json }} },
+      2: { btn: {{ block.settings.opt2_checkout_label | json }} },
+      3: { btn: {{ block.settings.opt3_checkout_label | json }} }
+    };
+
+    function pickOpt(n) {
+      [1, 2, 3].forEach(function(i) {
+        var el = root.querySelector('#opt' + i + '-{{ ai_gen_id }}');
+        if (el) el.classList.toggle('selected', i === n);
+      });
+      var btn = root.querySelector('#main-btn-{{ ai_gen_id }} .checkout-label-{{ ai_gen_id }}');
+      if (btn && opts[n]) btn.textContent = opts[n].btn;
+    }
+
+    root.querySelectorAll('.price-opt-{{ ai_gen_id }}').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var n = parseInt(el.getAttribute('data-opt'), 10);
+        if (n) pickOpt(n);
+      });
+    });
+
+    pickOpt(1);
+
+    var track = root.querySelector('.hp-track-{{ ai_gen_id }}');
+    if (track) {
+      var thumbs = Array.prototype.slice.call(root.querySelectorAll('.hp-thumb-{{ ai_gen_id }}'));
+      function setActive(i) {
+        thumbs.forEach(function(t, j) { t.classList.toggle('is-active', j === i); });
+      }
+      track.addEventListener('scroll', function() {
+        setActive(Math.round(track.scrollLeft / track.clientWidth));
+      }, { passive: true });
+      thumbs.forEach(function(t) {
+        t.addEventListener('click', function() {
+          var i = parseInt(t.getAttribute('data-i'), 10) || 0;
+          track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+          setActive(i);
+        });
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Colette hero + subscription",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "max_width", "label": "Max width", "min": 900, "max": 1400, "step": 20, "unit": "px", "default": 1140 },
+    { "type": "range", "id": "grid_gap", "label": "Grid gap", "min": 24, "max": 96, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 30 },
+    { "type": "range", "id": "padding_sides", "label": "Padding sides", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 48 },
+
+    { "type": "header", "content": "Product images" },
+    { "type": "image_picker", "id": "product_image_1", "label": "Product photo (slide 1)" },
+    { "type": "image_picker", "id": "product_image_2", "label": "Creative / ingredients photo (slide 2)" },
+
+    { "type": "header", "content": "Product header" },
+    { "type": "text", "id": "ritual_label", "label": "Ritual label", "default": "Le Rituel · Daily Energy & Vitality" },
+    { "type": "text", "id": "ritual_format", "label": "Format line", "default": "3 gummies of 5g each · one daily sachet" },
+
+    { "type": "header", "content": "Option 1 — Monthly Subscription" },
+    { "type": "text", "id": "opt1_banner", "label": "Banner text", "default": "★ Most Popular" },
+    { "type": "text", "id": "opt1_name", "label": "Name", "default": "Monthly Subscription" },
+    { "type": "textarea", "id": "opt1_benefit", "label": "Benefit line", "default": "Supports steady energy, focus, everyday calm & stress resilience." },
+    { "type": "text", "id": "opt1_desc", "label": "Description", "default": "4 weeks · 28 sachets · Berry flavor" },
+    { "type": "text", "id": "opt1_price_was", "label": "Was price", "default": "$109" },
+    { "type": "text", "id": "opt1_price_now", "label": "Now price", "default": "$89" },
+    { "type": "text", "id": "opt1_price_per", "label": "Per-day price", "default": "$3.18/day" },
+    { "type": "text", "id": "opt1_price_note", "label": "Billing note", "default": "billed every 4 weeks" },
+    { "type": "text", "id": "opt1_checkout_label", "label": "Checkout button label (when selected)", "default": "Subscribe — $89 / 4 weeks" },
+    { "type": "text", "id": "opt1_detail_1", "label": "Detail 1", "default": "Rhodiola 300mg · L-Theanine 200mg · Lion's Mane 200mg (70%+ beta-glucan) · D3 · full B-complex" },
+    { "type": "text", "id": "opt1_detail_2", "label": "Detail 2", "default": "Sugar-Free · Plant-Based Pectin · No Artificial Colors" },
+    { "type": "text", "id": "opt1_detail_3", "label": "Detail 3", "default": "Free US shipping on every order" },
+    { "type": "text", "id": "opt1_detail_4", "label": "Detail 4", "default": "Cancel or pause anytime — no questions asked" },
+
+    { "type": "header", "content": "Option 2 — Duo Subscription" },
+    { "type": "text", "id": "opt2_banner", "label": "Banner text", "default": "Best Value · 2 people" },
+    { "type": "text", "id": "opt2_name", "label": "Name", "default": "Duo Subscription" },
+    { "type": "textarea", "id": "opt2_benefit", "label": "Benefit line", "default": "For two, or for couples — her & him, sharing the same daily ritual." },
+    { "type": "text", "id": "opt2_desc", "label": "Description", "default": "2 people · 4 weeks each · Berry flavor" },
+    { "type": "text", "id": "opt2_price_was", "label": "Was price", "default": "$218" },
+    { "type": "text", "id": "opt2_price_now", "label": "Now price", "default": "$159" },
+    { "type": "text", "id": "opt2_price_per", "label": "Per-person price", "default": "$79.50/person" },
+    { "type": "text", "id": "opt2_price_note", "label": "Billing note", "default": "billed every 4 weeks" },
+    { "type": "text", "id": "opt2_checkout_label", "label": "Checkout button label (when selected)", "default": "Subscribe Duo — $159 / 4 weeks" },
+    { "type": "text", "id": "opt2_detail_1", "label": "Detail 1", "default": "2 pouches · 56 sachets · perfect for two" },
+    { "type": "text", "id": "opt2_detail_2", "label": "Detail 2", "default": "Free US shipping · Cancel anytime" },
+    { "type": "text", "id": "opt2_detail_3", "label": "Detail 3", "default": "Delivered monthly — one shipment for both" },
+
+    { "type": "header", "content": "Option 3 — One-Time Purchase" },
+    { "type": "text", "id": "opt3_name", "label": "Name", "default": "One-Time Purchase" },
+    { "type": "text", "id": "opt3_desc", "label": "Description", "default": "28 sachets · 4 weeks · Berry flavor · No commitment" },
+    { "type": "text", "id": "opt3_price_now", "label": "Price", "default": "$109" },
+    { "type": "text", "id": "opt3_price_per", "label": "Price note", "default": "one-time" },
+    { "type": "text", "id": "opt3_checkout_label", "label": "Checkout button label (when selected)", "default": "Buy once — $109" },
+    { "type": "text", "id": "opt3_detail_1", "label": "Detail 1", "default": "Single delivery · No commitment" },
+
+    { "type": "header", "content": "Checkout" },
+    { "type": "url", "id": "checkout_link", "label": "Checkout link" },
+    { "type": "text", "id": "reassure_1", "label": "Reassurance 1", "default": "30-day money-back guarantee" },
+    { "type": "text", "id": "reassure_2", "label": "Reassurance 2", "default": "Cancel anytime" },
+    { "type": "text", "id": "reassure_3", "label": "Reassurance 3", "default": "Free US shipping" },
+    { "type": "text", "id": "rating_score", "label": "Rating score (placeholder — swap before launch)", "default": "4.8" },
+    { "type": "text", "id": "rating_count", "label": "Review count (placeholder — swap before launch)", "default": "10" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "terra_color", "label": "Terra", "default": "#8E3429" },
+    { "type": "color", "id": "terra_dark_color", "label": "Terra dark", "default": "#712920" },
+    { "type": "color", "id": "cream_color", "label": "Cream", "default": "#F6F0E4" },
+    { "type": "color", "id": "cream2_color", "label": "Cream 2", "default": "#F0E8D8" },
+    { "type": "color", "id": "green_color", "label": "Green", "default": "#415648" },
+    { "type": "color", "id": "green_dark_color", "label": "Green dark", "default": "#324338" },
+    { "type": "color", "id": "ink_color", "label": "Ink (text)", "default": "#2E241B" },
+    { "type": "color", "id": "mid_color", "label": "Mid (muted text)", "default": "#6B5848" },
+    { "type": "color", "id": "gold_color", "label": "Gold (stars)", "default": "#C8A045" }
+  ],
+  "presets": [
+    { "name": "Colette hero + subscription" }
+  ]
+}
+{% endschema %}

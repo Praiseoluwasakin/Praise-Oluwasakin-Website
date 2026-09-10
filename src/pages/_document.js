@@ -19,6 +19,14 @@ export default function Document() {
 
         {/* Favicon */}
         <link rel="icon" href="/logo.png" />
+
+        {/* Apply the saved theme before paint (default = system setting). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();",
+          }}
+        />
       </Head>
       <body className="antialiased">
         <Main />

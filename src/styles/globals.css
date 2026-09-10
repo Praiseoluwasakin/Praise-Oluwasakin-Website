@@ -1,27 +1,56 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
+
   --brand-navy: #22223b;
   --brand-border: #4a4e69;
   --brand-accent: #9a8c98;
   --brand-cta: #143109;
   --brand-bg: #ece4b7;
+  --header-bg: rgba(236, 228, 183, 0.97);
+}
+
+/* Dark palette — same tokens, dark values. Everything that uses the
+   brand-* tokens flips automatically; nothing else changes. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --brand-navy: #e9e4d2;
+    --brand-border: #3a3a44;
+    --brand-accent: #ab9ca6;
+    --brand-cta: #86bd6a;
+    --brand-bg: #16161c;
+    --header-bg: rgba(22, 22, 28, 0.92);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --brand-navy: #e9e4d2;
+  --brand-border: #3a3a44;
+  --brand-accent: #ab9ca6;
+  --brand-cta: #86bd6a;
+  --brand-bg: #16161c;
+  --header-bg: rgba(22, 22, 28, 0.92);
 }
 
 @theme inline {
-  --color-brand-navy: #22223b;
-  --color-brand-border: #4a4e69;
-  --color-brand-accent: #9a8c98;
-  --color-brand-cta: #143109;
-  --color-brand-bg: #ece4b7;
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-border: var(--brand-border);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-cta: var(--brand-cta);
+  --color-brand-bg: var(--brand-bg);
   --font-display: "Syne", sans-serif;
   --font-body: "Montserrat", sans-serif;
 }
 
 body {
   margin: 0;
-  background-color: #ece4b7;
-  color: #22223b;
+  background-color: var(--brand-bg);
+  color: var(--brand-navy);
   font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Roboto", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -38,15 +67,15 @@ body {
 }
 
 .border-architectural {
-  border-color: #4a4e69;
+  border-color: var(--brand-border);
 }
 
 .text-accent {
-  color: #9a8c98;
+  color: var(--brand-accent);
 }
 
 .bg-cta {
-  background-color: #143109;
+  background-color: var(--brand-cta);
 }
 
 .fixed-grid {
@@ -64,7 +93,7 @@ body {
 input:focus,
 textarea:focus {
   outline: none;
-  border-bottom: 2px solid #22223b;
+  border-bottom: 2px solid var(--brand-navy);
   margin-bottom: -1px;
 }
 
@@ -96,7 +125,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
   scrollbar-width: thin;
-  scrollbar-color: #4a4e69 #ece4b7;
+  scrollbar-color: var(--brand-border) var(--brand-bg);
 }
 
 @media (min-width: 768px) {
@@ -112,13 +141,13 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #ece4b7;
+  background: var(--brand-bg);
   border-left: 1px solid rgba(74, 78, 105, 0.35);
 }
 
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #9a8c98 0%, #4a4e69 55%, #22223b 100%);
-  border: 2px solid #ece4b7;
+  border: 2px solid var(--brand-bg);
   border-radius: 0;
 }
 
@@ -127,7 +156,7 @@ html {
 }
 
 ::-webkit-scrollbar-corner {
-  background: #ece4b7;
+  background: var(--brand-bg);
 }
 
 /* Scroll reveal */
@@ -213,7 +242,7 @@ html {
 
 .site-header.scrolled {
   box-shadow: 0 8px 32px rgba(34, 34, 59, 0.08);
-  background-color: rgba(236, 228, 183, 0.97);
+  background-color: var(--header-bg);
 }
 
 @media (prefers-reduced-motion: reduce) {

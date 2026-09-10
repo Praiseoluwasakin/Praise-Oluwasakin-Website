@@ -6,6 +6,7 @@ import { logEvent } from "firebase/analytics";
 import Head from "next/head";
 import Testimonials from "@/components/testimonials";
 import ScrollReveal from "@/components/scroll-reveal";
+import ThemeToggle from "@/components/theme-toggle";
 import React, { useEffect, useState, useRef, useCallback } from "react";
 import { NextSeo } from "next-seo";
 import {
@@ -48,6 +49,14 @@ export const metadata = {
 };
 
 const featuredProjects = [
+  {
+    title: "Colette Wellness — Shopify Wellness Store",
+    desc: "Shopify build for Colette Wellness, a modern wellness and self-care brand. Developed a custom animated hero section in Liquid, structured product and collection pages around the brand's calm, editorial aesthetic, and tuned the storefront for a smooth, conversion-focused shopping experience.",
+    tags: ["Shopify", "Shopify Liquid", "Wellness E-commerce", "CRO"],
+    url: "https://colette-wellness.com",
+    media: null,
+    Icon: Activity,
+  },
   {
     title: "Faith Olusakin — Developer Portfolio",
     desc: "Built a fully custom developer portfolio website for Shopify Expert Faith Olusakin. Cloned and extended the structure of a personal portfolio, customized the color palette to light pink branding, curated and showcased 20+ client Shopify projects, and integrated LinkedIn, Upwork, and contact links. Delivered and deployed on Vercel within 24 hours of the request.",
@@ -560,6 +569,7 @@ export default function PraisePortfolio() {
                   {n.label}
                 </Link>
               ))}
+              <ThemeToggle className="ml-1" />
               <a
                 href="#contact"
                 onClick={(e) => scrollToSection(e, "contact")}
@@ -614,6 +624,12 @@ export default function PraisePortfolio() {
                     {n.label}
                   </Link>
                 ))}
+                <div className="mobile-nav-link mt-2 flex items-center justify-between px-3 py-1">
+                  <span className="font-body text-sm font-semibold text-brand-navy">
+                    Appearance
+                  </span>
+                  <ThemeToggle />
+                </div>
                 <a
                   href="#contact"
                   onClick={(e) => scrollToSection(e, "contact")}

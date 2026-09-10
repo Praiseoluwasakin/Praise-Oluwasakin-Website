@@ -2,6 +2,7 @@ import Head from "next/head";
 import React, { useState, useEffect } from "react";
 import { NextSeo } from "next-seo";
 import Link from "next/link";
+import ThemeToggle from "@/components/theme-toggle";
 import { faqs } from "../data/faq";
 import {
   Menu,
@@ -104,6 +105,7 @@ export default function FAQPage() {
                   {n.label}
                 </Link>
               ))}
+              <ThemeToggle className="ml-1" />
               <Link
                 href="/#contact"
                 className="whitespace-nowrap px-4 xl:px-6 py-2 bg-cta text-brand-bg font-body text-[11px] xl:text-xs font-semibold hover:opacity-90 transition-all duration-300 hover:translate-y-[-1px]"
@@ -152,6 +154,12 @@ export default function FAQPage() {
                     {n.label}
                   </Link>
                 ))}
+                <div className="mobile-nav-link mt-2 flex items-center justify-between px-3 py-1">
+                  <span className="font-body text-sm font-semibold text-brand-navy">
+                    Appearance
+                  </span>
+                  <ThemeToggle />
+                </div>
                 <Link
                   href="/#contact"
                   className="mobile-nav-link mt-2 px-6 py-3 bg-cta text-brand-bg font-body text-sm font-semibold text-center"

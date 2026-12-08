@@ -41,6 +41,7 @@ import { SiUpwork } from "react-icons/si";
 import { FaXTwitter } from "react-icons/fa6";
 import { blogPosts } from "../data/blog";
 import Link from "next/link";
+import { getPublishedProjects, PROJECT_CMS_ENABLED } from "@/lib/projects/server";
 
 export const metadata = {
   title: "Praise Oluwasakin | Frontend & Shopify Developer",
@@ -259,7 +260,7 @@ const legacyProjects = [
   },
 ];
 
-const allProjects = [...featuredProjects, ...legacyProjects];
+const legacyPortfolioProjects = [...featuredProjects, ...legacyProjects];
 
 const skills = [
   "Shopify Development",
@@ -314,7 +315,7 @@ const navItems = [
   { id: "testimonials", label: "Testimonials", path: "#testimonials" },
 ];
 
-export default function PraisePortfolio() {
+export default function PraisePortfolio({ cmsProjects, projectLoadError }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [active, setActive] = useState("about");
   const [showAll, setShowAll] = useState(false);
@@ -412,6 +413,26 @@ export default function PraisePortfolio() {
     }
   };
 
+  const allProjects = cmsProjects
+    ? cmsProjects.map((project) => {
+        const searchable = `${project.category || ""} ${(project.technologies || []).join(" ")}`.toLowerCase();
+        const Icon = searchable.includes("shopify") || searchable.includes("commerce")
+          ? ShoppingBag
+          : searchable.includes("mobile") || searchable.includes("app")
+            ? Smartphone
+            : searchable.includes("frontend") || searchable.includes("next") || searchable.includes("react")
+              ? Code
+              : Globe;
+        return {
+          title: project.title,
+          desc: project.short_description,
+          tags: project.technologies || [],
+          url: project.live_url || "",
+          media: project.cover_image_url || "",
+          Icon,
+        };
+      })
+    : legacyPortfolioProjects;
   const projectsToShow = showAll ? allProjects : allProjects.slice(0, 6);
 
   const scrollToSection = useCallback((e, id) => {
@@ -1041,6 +1062,16 @@ export default function PraisePortfolio() {
                   </button>
                 )}
               </div>
+              {projectLoadError && (
+                <p className="mb-4 border border-architectural p-3 font-body text-xs text-accent" role="status">
+                  The project catalogue is temporarily unavailable. Showing the existing portfolio projects.
+                </p>
+              )}
+              {cmsProjects && allProjects.length === 0 && (
+                <p className="mb-4 border border-architectural p-5 font-body text-sm text-brand-navy">
+                  There are no published projects to display yet.
+                </p>
+              )}
               <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 md:gap-5">
                 {projectsToShow.map((p) => (
                   <article
@@ -1484,6 +1515,7 @@ export default function PraisePortfolio() {
                         </h3>
                       );
                     }
+
                     if (block.type === "paragraph") {
                       return (
                         <p
@@ -1494,6 +1526,7 @@ export default function PraisePortfolio() {
                         </p>
                       );
                     }
+
                     if (block.type === "quote") {
                       return (
                         <blockquote
@@ -1609,4 +1642,18 @@ export default function PraisePortfolio() {
       </div>
     </>
   );
+}
+
+export async function getServerSideProps() {
+  if (!PROJECT_CMS_ENABLED) {
+    return { props: { cmsProjects: null, projectLoadError: false } };
+  }
+
+  try {
+    const cmsProjects = await getPublishedProjects();
+    return { props: { cmsProjects, projectLoadError: false } };
+  } catch (error) {
+    console.error("Could not load published projects for homepage:", error);
+    return { props: { cmsProjects: null, projectLoadError: true } };
+  }
 }

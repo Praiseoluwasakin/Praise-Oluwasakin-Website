@@ -1,160 +1,214 @@
-import React, { useState, useEffect, useCallback } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-
-const testimonials = [
-  {
-    name: "All In Lid Team",
-    role: "Shopify Store Owners",
-    text: "Praise has been an absolute game changer for All In Lid. He completely revamped our Shopify store, launched our beanie product line, built smart cart upsells to push AOV, and set up our entire Klaviyo infrastructure from scratch — abandoned cart flows, welcome sequences, back-in-stock automations, a new drop campaign, and email capture popups. He also handled our SEO, Google Search Console, JudgeMe review integration, and tiered discount architecture. Professional, proactive, and always one step ahead of what we need.",
-    initials: "AIL",
-  },
-  {
-    name: "Oluwadamilola",
-    role: "Fullstack Developer / Project Lead",
-    text: "Praise joined the Eau Deals project as our frontend engineer and quickly got up to speed on a React Vite codebase that wasn't the cleanest. He refactored the code structure, built the user dashboard, and integrated our backend REST API endpoints across the entire frontend. He also delivered the frontend for Cost to Baby — connecting new API endpoints, fixing the UI, and sending detailed progress reports throughout. He's communicative, technical, and genuinely committed to getting things done right.",
-    initials: "OD",
-  },
-  {
-    name: "Faith Olusakin",
-    role: "Shopify Expert & Freelancer",
-    text: "Praise has been an incredible asset across multiple projects. He built and maintained the Rhema Christian Church website from the ground up — handling sermon uploads, event pages, a full branches directory, ministry sections, and ongoing content updates. He also worked on several of my client stores: Roros, Ruens, Ohm Med Spa (Prestige theme), and the Okahisi fashion store. On top of all that, he built my personal developer portfolio from scratch in under 24 hours. He's fast, reliable, and genuinely cares about the quality of his output. I'd recommend him without hesitation.",
-    initials: "FO",
-  },
-  {
-    name: "Oluwaseyi",
-    role: "Shopify Agency Owner",
-    text: "Praise has helped me deliver multiple Shopify stores for my clients over the months. From the Happy Brand lifestyle marketplace with 17 product categories and neon custom styling, to Ryuu Gear — a martial arts supply store complete with logo design and SaleHoo dropshipping setup — to Golden Green Boutique, a women's fashion store with sorority shop dropdowns, Instagram feed integration, custom typography and the Dawn theme. He handles everything fast and communicates well even under tight deadlines. Solid developer to have on your team.",
-    initials: "OS",
-  },
-];
+import { useCallback, useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 
 const HOLD_MS = 9000;
 
+const initialsFor = (name = "") =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0] || "")
+    .join("")
+    .toUpperCase();
+
 const TestimonialCard = ({ item }) => (
   <div className="w-full flex-shrink-0 px-1">
-    <div className="border border-architectural p-5 md:p-8 bg-brand-bg min-h-[280px] md:min-h-[320px] flex flex-col justify-between">
-      <p className="font-body text-sm md:text-base text-brand-navy italic leading-relaxed mb-6">
-        &ldquo;{item.text}&rdquo;
-      </p>
-      <div className="flex items-center gap-4">
-        <div className="w-10 h-10 md:w-12 md:h-12 bg-brand-navy flex items-center justify-center rounded-full text-brand-bg font-display font-semibold text-xs md:text-sm shrink-0">
-          {item.initials}
+    <article className="flex min-h-[300px] flex-col justify-between border border-architectural bg-brand-bg p-5 md:min-h-[340px] md:p-8">
+      <div>
+        <div
+          className="mb-5 flex items-center gap-1 text-brand-navy"
+          role="img"
+          aria-label={`${item.rating} out of 5 stars`}
+        >
+          {[1, 2, 3, 4, 5].map((star) => (
+            <Star
+              key={star}
+              className={`h-4 w-4 ${
+                star <= Number(item.rating) ? "fill-current" : "opacity-30"
+              }`}
+              aria-hidden="true"
+            />
+          ))}
         </div>
-        <div>
-          <p className="font-body font-semibold text-sm text-brand-navy">
-            {item.name}
+        <p className="mb-6 font-body text-sm italic leading-relaxed text-brand-navy md:text-base">
+          &ldquo;{item.review}&rdquo;
+        </p>
+      </div>
+      <div className="flex items-center gap-4 border-t border-architectural pt-4">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-navy font-display text-xs font-semibold text-brand-bg md:h-12 md:w-12 md:text-sm">
+          {initialsFor(item.client_name)}
+        </div>
+        <div className="min-w-0">
+          <p className="font-body text-sm font-semibold text-brand-navy">
+            {item.client_name}
           </p>
-          <p className="font-body text-xs text-accent font-bold uppercase tracking-wider">
+          <p className="font-body text-xs text-accent">
+            {item.client_position} · {item.brand}
+          </p>
+          <p className="font-body text-[10px] font-bold uppercase tracking-wider text-accent">
             {item.role}
           </p>
         </div>
       </div>
-    </div>
+    </article>
   </div>
 );
 
-const Testimonials = () => {
+export default function Testimonials() {
+  const [testimonials, setTestimonials] = useState([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [isTransitioning, setIsTransitioning] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const loadTestimonials = useCallback(async (signal) => {
+    setLoading(true);
+    setError("");
+    try {
+      const response = await fetch("/api/reviews", { signal });
+      const payload = await response.json();
+      if (!response.ok || payload?.ok !== true) {
+        throw new Error(
+          payload?.error?.message || "Approved reviews could not be loaded.",
+        );
+      }
+      if (!Array.isArray(payload.data?.reviews)) {
+        throw new Error("The review service returned an invalid response.");
+      }
+      setTestimonials(payload.data.reviews);
+      setActiveIndex(0);
+    } catch (loadError) {
+      if (loadError.name !== "AbortError") {
+        setError(loadError.message || "Approved reviews could not be loaded.");
+      }
+    } finally {
+      if (!signal?.aborted) setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadTestimonials(controller.signal);
+    return () => controller.abort();
+  }, [loadTestimonials]);
 
   const total = testimonials.length;
-
   const goTo = useCallback(
     (index) => {
-      setIsTransitioning(true);
+      if (!total) return;
       setActiveIndex(((index % total) + total) % total);
     },
     [total],
   );
-
-  const next = useCallback(() => {
-    goTo(activeIndex + 1);
-  }, [activeIndex, goTo]);
-
-  const prev = useCallback(() => {
-    goTo(activeIndex - 1);
-  }, [activeIndex, goTo]);
+  const next = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
+  const prev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || total < 2) return undefined;
     const id = setInterval(next, HOLD_MS);
     return () => clearInterval(id);
-  }, [isPaused, next]);
+  }, [isPaused, next, total]);
 
   return (
     <section
       id="testimonials"
-      className="mb-20 md:mb-32 py-8 md:py-12 border-y border-architectural"
+      className="mb-20 border-y border-architectural py-8 md:mb-32 md:py-12"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={() => setIsPaused(true)}
-      onTouchEnd={() => setTimeout(() => setIsPaused(false), HOLD_MS)}
+      onTouchEnd={() => setIsPaused(false)}
     >
-      <h2 className="font-display text-xl md:text-[32px] font-bold text-brand-navy mb-8 md:mb-12 text-center px-4">
+      <h2 className="mb-8 px-4 text-center font-display text-xl font-bold text-brand-navy md:mb-12 md:text-[32px]">
         Client Endorsements
       </h2>
 
-      <div className="relative max-w-3xl mx-auto px-4 md:px-8">
-        <div className="overflow-hidden">
-          <div
-            className="flex testimonial-track"
-            style={{
-              transform: `translateX(-${activeIndex * 100}%)`,
-              transition: isTransitioning
-                ? "transform 0.65s cubic-bezier(0.25, 1, 0.5, 1)"
-                : "none",
-            }}
-            onTransitionEnd={() => setIsTransitioning(true)}
-          >
-            {testimonials.map((item) => (
-              <TestimonialCard key={item.initials} item={item} />
-            ))}
-          </div>
-        </div>
-
-        <div className="flex items-center justify-center gap-4 md:gap-6 mt-6 md:mt-8">
-          <button
-            type="button"
-            onClick={prev}
-            aria-label="Previous testimonial"
-            className="w-10 h-10 md:w-11 md:h-11 border border-architectural flex items-center justify-center text-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-300 active:scale-95"
-          >
-            <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-          </button>
-
-          <div className="flex items-center gap-2">
-            {testimonials.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={`Go to testimonial ${i + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-500 ${
-                  i === activeIndex
-                    ? "w-7 bg-brand-navy"
-                    : "w-2 bg-brand-accent/50 hover:bg-brand-accent"
-                }`}
-              />
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Next testimonial"
-            className="w-10 h-10 md:w-11 md:h-11 border border-architectural flex items-center justify-center text-brand-navy hover:bg-brand-navy hover:text-brand-bg transition-all duration-300 active:scale-95"
-          >
-            <ChevronRight className="w-5 h-5" aria-hidden="true" />
-          </button>
-        </div>
-
-        <p className="text-center font-body text-[10px] md:text-xs text-accent mt-4 tracking-wider transition-opacity duration-300">
-          {activeIndex + 1} of {total}
+      {loading && (
+        <p className="py-8 text-center font-body text-sm text-accent" role="status">
+          Loading approved reviews…
         </p>
-      </div>
+      )}
+
+      {!loading && error && (
+        <div className="mx-auto max-w-3xl px-4 text-center" role="alert">
+          <p className="font-body text-sm text-brand-navy">
+            Approved reviews are temporarily unavailable.
+          </p>
+          <button
+            type="button"
+            onClick={() => loadTestimonials()}
+            className="mt-3 font-body text-xs font-bold underline underline-offset-4"
+          >
+            Try again
+          </button>
+        </div>
+      )}
+
+      {!loading && !error && total === 0 && (
+        <p className="py-8 text-center font-body text-sm text-accent">
+          No approved reviews to display yet.
+        </p>
+      )}
+
+      {!loading && !error && total > 0 && (
+        <div className="relative mx-auto max-w-3xl px-4 md:px-8">
+          <div className="overflow-hidden">
+            <div
+              className="flex transition-transform duration-500 ease-out"
+              style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+            >
+              {testimonials.map((item) => (
+                <TestimonialCard key={item.review_id} item={item} />
+              ))}
+            </div>
+          </div>
+
+          {total > 1 && (
+            <div className="mt-6 flex items-center justify-center gap-4 md:mt-8 md:gap-6">
+              <button
+                type="button"
+                onClick={prev}
+                aria-label="Previous testimonial"
+                className="flex h-10 w-10 items-center justify-center border border-architectural text-brand-navy transition-all duration-300 hover:bg-brand-navy hover:text-brand-bg active:scale-95 md:h-11 md:w-11"
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+
+              <div className="flex items-center gap-2">
+                {testimonials.map((item, index) => (
+                  <button
+                    key={item.review_id}
+                    type="button"
+                    onClick={() => goTo(index)}
+                    aria-label={`Go to testimonial ${index + 1}`}
+                    aria-current={index === activeIndex ? "true" : undefined}
+                    className={`h-1.5 rounded-full transition-all duration-500 ${
+                      index === activeIndex
+                        ? "w-7 bg-brand-navy"
+                        : "w-2 bg-brand-accent/50 hover:bg-brand-accent"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Next testimonial"
+                className="flex h-10 w-10 items-center justify-center border border-architectural text-brand-navy transition-all duration-300 hover:bg-brand-navy hover:text-brand-bg active:scale-95 md:h-11 md:w-11"
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          {total > 1 && (
+            <p className="mt-4 text-center font-body text-[10px] tracking-wider text-accent md:text-xs">
+              {activeIndex + 1} of {total}
+            </p>
+          )}
+        </div>
+      )}
     </section>
   );
-};
-
-export default Testimonials;
+}

@@ -1,9 +1,9 @@
 // pages/projects/index.js
+import Link from "next/link";
+import { NextSeo } from "next-seo";
 import fs from "fs";
 import path from "path";
-import Link from "next/link";
-import Image from "next/image";
-import { NextSeo } from "next-seo";
+import { getPublishedProjects, PROJECT_CMS_ENABLED } from "@/lib/projects/server";
 
 export default function Projects({ projects }) {
   return (
@@ -31,19 +31,25 @@ export default function Projects({ projects }) {
             A selection of work — click any project to view details.
           </p>
 
+          {projects.loadError && (
+            <p className="mb-6 border border-architectural p-3 font-body text-sm text-accent" role="status">
+              The project catalogue is temporarily unavailable. Showing the existing project data.
+            </p>
+          )}
+
           <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p) => (
+            {projects.items.map((p) => (
               <article
                 key={p.slug}
                 className="bg-white rounded-2xl shadow p-4 hover:shadow-lg transition"
               >
                 <div className="h-40 w-full relative rounded-md overflow-hidden bg-slate-100">
                   {p.image ? (
-                    <Image
+                    <img
                       src={p.image}
                       alt={p.title}
-                      fill
-                      className="object-cover"
+                      className="absolute inset-0 h-full w-full object-cover"
+                      loading="lazy"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-gray-400">
@@ -78,19 +84,49 @@ export default function Projects({ projects }) {
               </article>
             ))}
           </div>
+          {projects.items.length === 0 && !projects.loadError && (
+            <p className="border border-architectural p-6 font-body text-sm">
+              There are no published projects to display yet.
+            </p>
+          )}
         </div>
       </main>
     </>
   );
 }
 
-export async function getStaticProps() {
-  // Read from the actual location of projects.json: src/data/projects.json
+function readLegacyProjects() {
   const file = path.join(process.cwd(), "src", "data", "projects.json");
   const raw = fs.readFileSync(file, "utf8");
-  const projects = JSON.parse(raw);
+  return JSON.parse(raw).map((project) => ({
+    ...project,
+    url: typeof project.url === "string"
+      ? project.url.replace(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/, "$2")
+      : project.url,
+  }));
+}
 
-  return {
-    props: { projects },
-  };
+export async function getServerSideProps() {
+  if (!PROJECT_CMS_ENABLED) {
+    return { props: { projects: { items: readLegacyProjects(), loadError: false } } };
+  }
+  try {
+    const cmsProjects = await getPublishedProjects();
+    return {
+      props: {
+        projects: {
+          items: cmsProjects.map((project) => ({
+            ...project,
+            desc: project.short_description,
+            url: project.live_url || "",
+            image: project.cover_image_url || "",
+          })),
+          loadError: false,
+        },
+      },
+    };
+  } catch (error) {
+    console.error("Could not load published projects page:", error);
+    return { props: { projects: { items: readLegacyProjects(), loadError: true } } };
+  }
 }

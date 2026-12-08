@@ -206,6 +206,7 @@ Public response:
     "projects": [
       {
         "project_id": "00000000-0000-4000-8000-000000000000",
+        "status": "published",
         "title": "Portfolio refresh",
         "slug": "portfolio-refresh",
         "short_description": "A concise project summary.",

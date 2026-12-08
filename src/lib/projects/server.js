@@ -4,7 +4,6 @@ export const PROJECT_CMS_ENABLED =
   process.env.PROJECTS_CMS_ENABLED === "true";
 
 const PUBLIC_PROJECT_FIELDS = [
-  "project_id",
   "title",
   "slug",
   "short_description",
@@ -49,7 +48,7 @@ function safeHttpsUrl(value) {
 }
 
 function publicProject(project) {
-  if (!project || (project.status && project.status !== "published")) return null;
+  if (!project || project.status !== "published") return null;
   const safeProject = Object.fromEntries(
     PUBLIC_PROJECT_FIELDS
       .filter((field) => Object.hasOwn(project, field))
@@ -60,7 +59,6 @@ function publicProject(project) {
   safeProject.github_url = safeHttpsUrl(safeProject.github_url);
   if (Array.isArray(safeProject.images)) {
     safeProject.images = safeProject.images.map((image) => ({
-      image_id: image.image_id,
       image_url: safeDriveImageUrl(image.image_url),
       alt_text: image.alt_text,
       display_order: image.display_order,

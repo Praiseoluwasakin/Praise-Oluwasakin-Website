@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { NextSeo } from "next-seo";
+import { AppsScriptError } from "@/lib/reviews/api-errors";
 import { getPublishedProjectBySlug, PROJECT_CMS_ENABLED } from "@/lib/projects/server";
 
 export default function ProjectPage({ project, loadError }) {
@@ -170,9 +171,16 @@ export async function getServerSideProps({ params }) {
       },
     };
   } catch (error) {
-    console.error("Could not load published project details:", error);
+    if (!(error instanceof AppsScriptError && error.code === "NOT_FOUND")) {
+      console.error("Could not load published project details:", error);
+    }
     const project = readLegacyProject(params.slug);
     if (!project) return { notFound: true };
-    return { props: { project, loadError: true } };
+    return {
+      props: {
+        project,
+        loadError: !(error instanceof AppsScriptError && error.code === "NOT_FOUND"),
+      },
+    };
   }
 }

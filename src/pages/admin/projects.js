@@ -229,12 +229,18 @@ function ProjectForm({
     setUploadStatus({ label: `${imageRole === "cover" ? "Cover" : "Gallery"} image ${index} of ${total}`, progress: 0 });
     const blob = await resizeImage(entry.file);
     const contentBase64 = await blobToBase64(blob);
+    const mimeType = blob.type || "image/webp";
+    const extension = {
+      "image/jpeg": "jpg",
+      "image/png": "png",
+      "image/webp": "webp",
+    }[mimeType] || "webp";
     const data = await uploadJson(
       {
         upload_id: entry.uploadId,
         project_id: projectId,
-        filename: entry.file.name.replace(/\.[^.]+$/, "") + ".webp",
-        mime_type: blob.type || "image/webp",
+        filename: entry.file.name.replace(/\.[^.]+$/, "") + `.${extension}`,
+        mime_type: mimeType,
         content_base64: contentBase64,
         image_role: imageRole,
         display_order: displayOrder,
@@ -262,10 +268,19 @@ function ProjectForm({
       display_order: Number(form.display_order),
       featured: Boolean(form.featured),
     };
+    const currentProject = createdProject || initialProject;
+    if (
+      payload.status === "published" &&
+      !coverFile &&
+      !currentProject?.cover_image_id
+    ) {
+      reportError("Upload a cover image before publishing this project.");
+      return;
+    }
+    setSaving(true);
 
     try {
       let project;
-      const currentProject = createdProject || initialProject;
       if (currentProject) {
         const data = await requestJson(`/api/admin/projects/${currentProject.project_id}`, {
           method: "PATCH",
@@ -363,11 +378,12 @@ function ProjectForm({
   };
 
   const removeExistingImage = async (image) => {
-    if (
-      image.image_id === initialProject?.cover_image_id &&
-      !coverFile
-    ) {
-      reportError("Choose and save a replacement cover before removing the current cover.");
+    if (image.image_id === initialProject?.cover_image_id) {
+      reportError(
+        coverFile
+          ? "The replacement cover will be saved with the project."
+          : "Choose and save a replacement cover before removing the current cover.",
+      );
       return;
     }
     try {
@@ -740,6 +756,7 @@ export default function AdminProjectsPage({ adminEmail }) {
               <p className="mt-1 font-body text-sm text-accent">{adminEmail}</p>
             </div>
             <div className="flex gap-2">
+              <Link href="/" className="border border-architectural px-4 py-2 font-body text-sm">View portfolio</Link>
               <button type="button" onClick={openCreate} className="bg-brand-navy px-4 py-2 font-body text-sm font-bold text-brand-bg">New project</button>
               <button type="button" onClick={() => signOut({ callbackUrl: "/" })} className="border border-architectural px-4 py-2 font-body text-sm">Sign out</button>
             </div>

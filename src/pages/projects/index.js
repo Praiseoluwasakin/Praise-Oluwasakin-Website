@@ -4,6 +4,7 @@ import { NextSeo } from "next-seo";
 import fs from "fs";
 import path from "path";
 import { getPublishedProjects, PROJECT_CMS_ENABLED } from "@/lib/projects/server";
+import { mergeProjects } from "@/lib/projects/merge";
 
 export default function Projects({ projects }) {
   return (
@@ -112,14 +113,15 @@ export async function getServerSideProps() {
   }
   try {
     const cmsProjects = await getPublishedProjects();
+    const mergedProjects = mergeProjects(readLegacyProjects(), cmsProjects);
     return {
       props: {
         projects: {
-          items: cmsProjects.map((project) => ({
+          items: mergedProjects.map((project) => ({
             ...project,
-            desc: project.short_description,
-            url: project.live_url || "",
-            image: project.cover_image_url || "",
+            desc: project.short_description || project.desc || "",
+            url: project.live_url || project.url || "",
+            image: project.cover_image_url || project.image || "",
           })),
           loadError: false,
         },

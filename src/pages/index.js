@@ -42,6 +42,7 @@ import { FaXTwitter } from "react-icons/fa6";
 import { blogPosts } from "../data/blog";
 import Link from "next/link";
 import { getPublishedProjects, PROJECT_CMS_ENABLED } from "@/lib/projects/server";
+import { mergeProjects } from "@/lib/projects/merge";
 
 export const metadata = {
   title: "Praise Oluwasakin | Frontend & Shopify Developer",
@@ -414,24 +415,20 @@ export default function PraisePortfolio({ cmsProjects, projectLoadError }) {
   };
 
   const allProjects = cmsProjects
-    ? cmsProjects.map((project) => {
-        const searchable = `${project.category || ""} ${(project.technologies || []).join(" ")}`.toLowerCase();
-        const Icon = searchable.includes("shopify") || searchable.includes("commerce")
-          ? ShoppingBag
-          : searchable.includes("mobile") || searchable.includes("app")
-            ? Smartphone
-            : searchable.includes("frontend") || searchable.includes("next") || searchable.includes("react")
-              ? Code
-              : Globe;
-        return {
-          title: project.title,
-          desc: project.short_description,
-          tags: project.technologies || [],
-          url: project.live_url || "",
-          media: project.cover_image_url || "",
-          Icon,
-        };
-      })
+    ? mergeProjects(
+        legacyPortfolioProjects,
+        cmsProjects.map((project) => {
+          const searchable = `${project.category || ""} ${(project.technologies || []).join(" ")}`.toLowerCase();
+          const Icon = searchable.includes("shopify") || searchable.includes("commerce")
+            ? ShoppingBag
+            : searchable.includes("mobile") || searchable.includes("app")
+              ? Smartphone
+              : searchable.includes("frontend") || searchable.includes("next") || searchable.includes("react")
+                ? Code
+                : Globe;
+          return { ...project, Icon };
+        }),
+      )
     : legacyPortfolioProjects;
   const projectsToShow = showAll ? allProjects : allProjects.slice(0, 6);
 

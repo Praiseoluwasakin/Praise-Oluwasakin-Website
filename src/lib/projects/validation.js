@@ -221,11 +221,13 @@ export function validateImageUpload(body) {
   if (
     typeof body.content_base64 !== "string" ||
     body.content_base64.length === 0 ||
-    body.content_base64.length > MAX_BASE64_LENGTH ||
     !/^[A-Za-z0-9+/]*={0,2}$/.test(body.content_base64) ||
     body.content_base64.length % 4 !== 0
   ) {
     throw new ApiError("INVALID_IMAGE_DATA", "Image data is invalid.", 400);
+  }
+  if (body.content_base64.length > MAX_BASE64_LENGTH) {
+    throw new ApiError("IMAGE_TOO_LARGE", "Image size must not exceed 4 MiB.", 413);
   }
   const encoded = body.content_base64;
   if (Buffer.from(encoded, "base64").toString("base64") !== encoded) {
